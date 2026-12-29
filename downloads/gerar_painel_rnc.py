@@ -68,6 +68,14 @@ def criar_dataset() -> pd.DataFrame:
     return df
 
 
+def numero_br(valor, casas=1, milhares=False):
+    if milhares:
+        texto = f"{valor:,.{casas}f}"
+    else:
+        texto = f"{valor:.{casas}f}"
+    return texto.translate(str.maketrans({",": ".", ".": ","}))
+
+
 def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     conn = sqlite3.connect(":memory:")
     df.to_sql("rnc_obras", conn, index=False)
@@ -128,7 +136,7 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     ax1.bar(x + 0.18, df_disc["reincidentes"], width=0.35, color="#c2410c", label="Reincidentes")
     for i, r in df_disc.iterrows():
         ax1.text(i - 0.18, r["total_rncs"] + 0.5, str(int(r["total_rncs"])), ha="center", fontsize=9, fontweight="bold", color="#1e293b")
-        ax1.text(i + 0.18, r["reincidentes"] + 0.5, f"{int(r['reincidentes'])} ({r['pct_reinc']:.0f}%)", ha="center", fontsize=8.5, color="#c2410c", fontweight="bold")
+        ax1.text(i + 0.18, r["reincidentes"] + 0.5, f"{int(r['reincidentes'])} ({numero_br(r['pct_reinc'], 0)}%)", ha="center", fontsize=8.5, color="#c2410c", fontweight="bold")
     ax1.set_xticks(x)
     ax1.set_xticklabels(df_disc["disciplina"], fontsize=9.5, color="#1e293b")
     ax1.set_ylabel("Quantidade de RNCs", fontsize=9.8, color="#334155")
@@ -147,8 +155,14 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     ax2.barh(y, df_emp["sla_pct"], color=cores_sla, height=0.52)
     ax2.axvline(80, color="#475569", lw=1.2, ls="--", label="Meta SLA (80%)")
     for i, r in df_emp.iterrows():
-        ax2.text(r["sla_pct"] + 1.5, i, f"{r['sla_pct']:.1f}%  (média {r['tempo_medio_d']:.1f} d)",
-                 va="center", fontsize=8.8, color="#0f172a", fontweight="bold")
+        rotulo = f"{numero_br(r['sla_pct'])}%  (média {numero_br(r['tempo_medio_d'])} d)"
+        if r["sla_pct"] >= 90:
+            ax2.text(r["sla_pct"] - 1.5, i, rotulo, ha="right", va="center",
+                     fontsize=8.8, color="#ffffff", fontweight="bold", zorder=4,
+                     bbox={"facecolor": cores_sla[i], "edgecolor": "none", "pad": 1.5})
+        else:
+            ax2.text(r["sla_pct"] + 1.5, i, rotulo,
+                     va="center", fontsize=8.8, color="#0f172a", fontweight="bold")
     ax2.set_yticks(y)
     ax2.set_yticklabels(df_emp["empreiteira"], fontsize=9.2, color="#1e293b")
     ax2.set_xlim(0, 118)
@@ -164,7 +178,7 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     fig.suptitle("Portal de Inspeções de Campo e RNCs de Obras (AVAC / PCI)",
                  fontsize=14.8, fontweight="bold", color="#0f172a", x=0.07, ha="left", y=0.955)
     fig.text(0.07, 0.908,
-             f"Base: {len(df)} RNCs em 4 obras  |  Aderência SLA geral: {sla_geral:.1f}%  |  "
+             f"Base: {len(df)} RNCs em 4 obras  |  Aderência SLA geral: {numero_br(sla_geral)}%  |  "
              f"RNCs abertas: {len(df_open)} ({vencidas} vencidas)",
              fontsize=9.8, color="#475569")
 

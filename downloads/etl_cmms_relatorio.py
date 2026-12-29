@@ -3,6 +3,7 @@ import sqlite3
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -147,6 +148,14 @@ def exportar_excel(df_abc, df_backlog, df_ativos, df_os, df_cons, path):
     wb.save(path)
 
 
+def numero_br(valor, casas=1, milhares=False):
+    if milhares:
+        texto = f"{valor:,.{casas}f}"
+    else:
+        texto = f"{valor:.{casas}f}"
+    return texto.translate(str.maketrans({",": ".", ".": ","}))
+
+
 def gerar_grafico(df_abc: pd.DataFrame, df_backlog: pd.DataFrame, path: str) -> None:
     plt.rcParams.update({"font.family": "DejaVu Sans"})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8.6), dpi=120, facecolor="#141923",
@@ -220,10 +229,11 @@ def gerar_grafico(df_abc: pd.DataFrame, df_backlog: pd.DataFrame, path: str) -> 
     fig.suptitle("CMMS Industrial — Ordens de Serviço e Gestão de Peças Críticas",
                  color="#f8fafc", fontsize=14.8, fontweight="bold", x=0.06, ha="left", y=0.95)
     fig.text(0.06, 0.903,
-             f"Gasto anual em peças: R$ {gasto_tot:,.2f}  |  Itens abaixo do lead time: {n_crit}  |  "
+             f"Gasto anual em peças: R$ {numero_br(gasto_tot, 2, milhares=True)}  |  Itens abaixo do lead time: {n_crit}  |  "
              f"Backlog aberto: {len(df_backlog)} OS ({n_bkl30} acima de 30 dias)",
              color="#94a3b8", fontsize=9.8)
 
+    ax1.yaxis.set_major_formatter(FuncFormatter(lambda valor, _: numero_br(valor, 1)))
     fig.savefig(path, dpi=120, facecolor=fig.get_facecolor())
     plt.close(fig)
 

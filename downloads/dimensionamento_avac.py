@@ -330,6 +330,14 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
     wb.save(path)
 
 
+def numero_br(valor, casas=1, milhares=False):
+    if milhares:
+        texto = f"{valor:,.{casas}f}"
+    else:
+        texto = f"{valor:.{casas}f}"
+    return texto.translate(str.maketrans({",": ".", ".": ","}))
+
+
 def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     plt.rcParams.update({"font.family": "DejaVu Sans"})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 8.6), dpi=120, facecolor="#f8fafc",
@@ -342,7 +350,7 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     ax1.barh(y, df_plot["q_sens_kw"], color="#1e3a5f", height=0.58, label="Carga Sensível (kW)")
     ax1.barh(y, df_plot["q_lat_kw"], left=df_plot["q_sens_kw"], color="#0d9488", height=0.58, label="Carga Latente (kW)")
     for i, (_, r) in enumerate(df_plot.iterrows()):
-        ax1.text(r["q_total_kw"] + 0.9, i, f"{r['q_total_kw']:.1f} kW ({r['q_tr']:.1f} TR)",
+        ax1.text(r["q_total_kw"] + 0.9, i, f"{numero_br(r['q_total_kw'])} kW ({numero_br(r['q_tr'])} TR)",
                  va="center", fontsize=8.8, color="#0f172a", fontweight="bold")
     ax1.set_yticks(y)
     ax1.set_yticklabels(df_plot["zona"], fontsize=9.2, color="#1e293b")
@@ -372,14 +380,14 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     ax2.plot(q_grid, h_sys, color="#b45309", lw=2.3, label="Curva do Sistema (Darcy-Weisbach)")
     ax2.plot(q_grid, h_pump_60, color="#1d4ed8", lw=2.3, label="Curva Bomba 60 Hz (Nominal)")
     ax2.plot(q_grid, h_pump_48, color="#60a5fa", lw=1.7, ls="--", label="Curva Bomba 48 Hz (Inversor)")
-    ax2.scatter([q_nom], [amt_proj], color="#dc2626", s=70, zorder=5, label=f"Ponto de Trabalho ({q_nom:.2f} L/s | {amt_proj:.1f} m.c.a.)")
+    ax2.scatter([q_nom], [amt_proj], color="#dc2626", s=70, zorder=5, label=f"Ponto de Trabalho ({numero_br(q_nom, 2)} L/s | {numero_br(amt_proj)} m.c.a.)")
     ax2.axvline(q_nom, color="#94a3b8", lw=0.9, ls=":")
     ax2.axhline(amt_proj, color="#94a3b8", lw=0.9, ls=":")
     ax2.set_xlim(0, q_nom * 1.40)
     ax2.set_ylim(0, h0 * 1.12)
     ax2.set_xlabel("Vazão de Água Gelada (L/s)", fontsize=10, color="#334155")
     ax2.set_ylabel("Altura Manométrica Total — AMT (m.c.a.)", fontsize=10, color="#334155")
-    ax2.set_title("Curva do Sistema vs Bomba de Água Gelada (7/12 C)", fontsize=12, fontweight="bold", color="#0f172a", loc="left", pad=10)
+    ax2.set_title("Curva do Sistema vs Bomba de Água Gelada (7/12 °C)", fontsize=12, fontweight="bold", color="#0f172a", loc="left", pad=10)
     ax2.grid(True, color="#e2e8f0", linestyle="--", linewidth=0.8)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -391,8 +399,8 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     fig.suptitle("Dimensionamento Térmico e Hidráulico AVAC — Edifício Comercial (ASHRAE / NBR 16401)",
                  fontsize=14.5, fontweight="bold", color="#0f172a", x=0.04, ha="left", y=0.955)
     fig.text(0.04, 0.908,
-             f"Área climatizada: {int(df_z['area_m2'].sum())} m2  |  Carga total: {tot_kw:.1f} kW ({tot_tr:.1f} TR)  |  "
-             f"Insuflamento: {tot_ar:,.0f} m3/h  |  CAG: {q_nom:.2f} L/s @ {amt_proj:.1f} m.c.a.",
+             f"Área climatizada: {numero_br(int(df_z['area_m2'].sum()), 0, milhares=True)} m²  |  Carga total: {numero_br(tot_kw)} kW ({numero_br(tot_tr)} TR)  |  "
+             f"Insuflamento: {numero_br(tot_ar, 0, milhares=True)} m³/h  |  CAG: {numero_br(q_nom, 2)} L/s @ {numero_br(amt_proj)} m.c.a.",
              fontsize=9.8, color="#475569")
 
     fig.savefig(path, dpi=120, facecolor=fig.get_facecolor())
