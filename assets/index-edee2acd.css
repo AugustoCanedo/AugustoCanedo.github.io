@@ -67,3 +67,19 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
  [data-projeto-rnc="true"] .rnc-alta{max-width:560px;margin-left:auto;margin-right:auto}
 }
 /* projeto-rnc:fim */
+/* projeto-simon:inicio */
+[data-projeto-simon="true"] .simon-jogar{display:flex}
+[data-projeto-simon="true"] .simon-jogar .btn{min-width:120px;min-height:44px;font-size:15px}
+[data-projeto-simon="true"] .simon-figuras{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);align-items:start;margin-bottom:0}
+[data-projeto-simon="true"] .simon-figuras .estudo-ampliar{overflow:visible}
+[data-projeto-simon="true"] .simon-figuras .estudo-ampliar img{width:100%;max-width:100%}
+@media(max-width:640px){
+ [data-projeto-simon="true"] .simon-figuras{grid-template-columns:minmax(0,1fr)}
+ [data-projeto-simon="true"] .simon-mobile{width:100%;max-width:360px;justify-self:center}
+ [data-projeto-simon="true"] .simon-jogar .btn{width:100%}
+}
+[data-projeto-simon="true"] .simon-lightbox{align-items:stretch}
+[data-projeto-simon="true"] .simon-lightbox-stage{display:flex;justify-content:center;align-items:flex-start}
+[data-projeto-simon="true"] .simon-lightbox-stage .simon-ampliada-desktop,
+[data-projeto-simon="true"] .simon-lightbox-stage .simon-ampliada-mobile{height:auto;margin:0 auto;flex:none}
+/* projeto-simon:fim */

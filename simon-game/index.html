@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12243f">
+  <title>Simon Game · Augusto Rodrigues Canedo</title>
+  <meta name="description" content="Jogo de memória com sequências de cores e sons. Memory game with sequences of colors and sounds.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="canonical" href="https://augustocanedo.github.io/simon-game/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno">
+      <a id="voltar" href="/">&larr; <span data-texto="voltar">Voltar ao portfólio</span></a>
+      <div class="opcoes">
+        <button type="button" id="som">Som ligado</button>
+        <button type="button" id="idioma" aria-label="Switch to English" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="jogo">
+    <section class="painel">
+      <h1>Simon Game</h1>
+      <p class="instrucao" data-texto="instrucao">Observe a sequência e repita na mesma ordem. Cada nível adiciona uma cor.</p>
+
+      <dl class="placar">
+        <div>
+          <dt data-texto="nivel">Nível</dt>
+          <dd id="level-title">0</dd>
+        </div>
+        <div>
+          <dt data-texto="recorde">Recorde</dt>
+          <dd id="recorde">0</dd>
+        </div>
+      </dl>
+
+      <p id="status" role="status" aria-live="polite">Pronto para começar</p>
+      <button type="button" id="iniciar">Começar</button>
+      <p class="ajuda" data-texto="ajuda">Teclado: Enter ou espaço para começar; teclas 1 a 4 para jogar.</p>
+    </section>
+
+    <section class="tabuleiro" id="tabuleiro" aria-label="Tabuleiro">
+      <button type="button" id="green" class="btn green" aria-label="Verde, 1">
+        <span class="numero" aria-hidden="true">1</span>
+        <span class="simbolo simbolo-circulo" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="red" class="btn red" aria-label="Vermelho, 2">
+        <span class="numero" aria-hidden="true">2</span>
+        <span class="simbolo simbolo-triangulo" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="yellow" class="btn yellow" aria-label="Amarelo, 3">
+        <span class="numero" aria-hidden="true">3</span>
+        <span class="simbolo simbolo-quadrado" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="blue" class="btn blue" aria-label="Azul, 4">
+        <span class="numero" aria-hidden="true">4</span>
+        <span class="simbolo simbolo-losango" aria-hidden="true"></span>
+      </button>
+      <div class="centro" aria-hidden="true">SIMON</div>
+    </section>
+  </main>
+
+  <script src="jquery.min.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
