@@ -1,8 +1,8 @@
--- Consultas Analiticas CMMS - Manutencao e Pecas Criticas
+-- Consultas Analíticas CMMS - Manutenção e Peças Críticas
 -- Autor: Augusto Rodrigues Canedo
 
 -- Dialeto: MySQL 8.0+ / MariaDB 10.2+
--- 1. Classificacao ABC calculada de gasto anual em pecas sobressalentes
+-- 1. Classificação ABC calculada de gasto anual em peças sobressalentes
 --    (classe_xyz e atributo de cadastro da tabela pecas_criticas)
 WITH gasto_peca AS (
     SELECT
@@ -48,7 +48,7 @@ SELECT
     ROUND((p.estoque_atual * 30.0) / NULLIF(p.consumo_mensal_medio, 0), 1) AS cobertura_dias,
     CASE
         WHEN p.estoque_atual = 0 THEN 'RUPTURA'
-        WHEN ((p.estoque_atual * 30.0) / NULLIF(p.consumo_mensal_medio, 0)) < f.lead_time_medio_dias THEN 'CRITICO'
+        WHEN ((p.estoque_atual * 30.0) / NULLIF(p.consumo_mensal_medio, 0)) < f.lead_time_medio_dias THEN 'CRÍTICO'
         WHEN p.estoque_atual <= p.ponto_pedido THEN 'REPOR'
         ELSE 'OK'
     END AS status_estoque
@@ -56,7 +56,7 @@ FROM pecas_criticas p
 JOIN fornecedores f ON f.id_fornecedor = p.id_fornecedor
 ORDER BY cobertura_dias ASC;
 
--- 3. Aging de backlog aberto (referencia 2026-12-28)
+-- 3. Aging de backlog aberto (referência 2026-12-28)
 SELECT
     os.id_os,
     os.id_ativo,
@@ -71,7 +71,7 @@ JOIN ativos a ON a.id_ativo = os.id_ativo
 WHERE os.status_os <> 'Concluida'
 ORDER BY dias_aberto DESC;
 
--- 4. Custo total de manutencao, MTBF e MTTR por ativo (corretivas concluidas)
+-- 4. Custo total de manutenção, MTBF e MTTR por ativo (corretivas concluídas)
 SELECT
     a.id_ativo,
     a.nome_ativo,

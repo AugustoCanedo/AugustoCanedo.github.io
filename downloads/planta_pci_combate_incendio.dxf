@@ -8145,7 +8145,7 @@ AcDbText
  40
 260.0
   1
-SAIDA DE EMERGENCIA (L=2,20m)
+SAÍDA DE EMERGÊNCIA (L=2,20m)
   7
 TECH
  72
@@ -8267,7 +8267,7 @@ AcDbText
  40
 360.0
   1
-GALPAO DE PRODUCAO INDUSTRIAL
+GALPÃO DE PRODUÇÃO INDUSTRIAL
   7
 TECH
  72
@@ -8303,7 +8303,7 @@ AcDbText
  40
 230.0
   1
-AREA: 252 m2 | RISCO MEDIO (NBR 13714)
+ÁREA: 252 m2 | RISCO MÉDIO (NBR 13714)
   7
 TECH
  72
@@ -8339,7 +8339,7 @@ AcDbText
  40
 380.0
   1
-DEPOSITO E EXPEDICAO
+DEPÓSITO E EXPEDIÇÃO
   7
 TECH
  72
@@ -8375,7 +8375,7 @@ AcDbText
  40
 240.0
   1
-AREA: 117 m2 | SPRINKLERS K-80
+ÁREA: 117 m2 | SPRINKLERS K-80
   7
 TECH
  72
@@ -8411,7 +8411,7 @@ AcDbText
  40
 300.0
   1
-ESCRITORIOS / RECEPCAO
+ESCRITÓRIOS / RECEPÇÃO
   7
 TECH
  72
@@ -8447,7 +8447,7 @@ AcDbText
  40
 220.0
   1
-AREA: 36 m2 | EXTINTORES CO2
+ÁREA: 36 m2 | EXTINTORES CO2
   7
 TECH
  72
@@ -9807,7 +9807,7 @@ AcDbText
  40
 220.0
   1
-ANEL HIDRANTES DN65 - ACO CARBONO SCH40
+ANEL HIDRANTES DN65 - AÇO CARBONO SCH40
   7
 TECH
  72
@@ -12147,7 +12147,7 @@ AcDbText
  40
 3.5
   1
-RESUMO HIDRAULICO E EQUIPAMENTOS PCI
+RESUMO HIDRÁULICO E EQUIPAMENTOS PCI
   7
 TECH
  72
@@ -12301,7 +12301,7 @@ AcDbText
  40
 2.6
   1
-ESPECIFICACAO
+ESPECIFICAÇÃO
   7
 TECH
  72
@@ -12339,7 +12339,7 @@ AcDbText
  40
 2.6
   1
-PARAMETRO
+PARÂMETRO
   7
 TECH
  72
@@ -12431,7 +12431,7 @@ AcDbText
  40
 2.299999999999999
   1
-Centrifuga Eletrica 30cv
+Centrífuga Elétrica 30cv
   7
 TECH
 100
@@ -12541,7 +12541,7 @@ AcDbText
  40
 2.299999999999999
   1
-Centrifuga Diesel 35cv
+Centrífuga Diesel 35cv
   7
 TECH
 100
@@ -12651,7 +12651,7 @@ AcDbText
  40
 2.299999999999999
   1
-Multiestagio Pressuriz.
+Multiestágio Pressuriz.
   7
 TECH
 100
@@ -12761,7 +12761,7 @@ AcDbText
  40
 2.299999999999999
   1
-Reservatorio Dedicado
+Reservatório Dedicado
   7
 TECH
 100
@@ -13283,7 +13283,7 @@ AcDbText
  40
 2.299999999999999
   1
-Tubulacao
+Tubulação
   7
 TECH
 100
@@ -13311,7 +13311,7 @@ AcDbText
  40
 2.299999999999999
   1
-Aco Carbono Sch40 Verm.
+Aço Carbono Sch40 Verm.
   7
 TECH
 100
@@ -13561,7 +13561,7 @@ AcDbText
  40
 2.399999999999999
   1
-Rede de Sprinklers Automaticos (NBR 10897)
+Rede de Sprinklers Automáticos (NBR 10897)
   7
 TECH
 100
@@ -13785,7 +13785,7 @@ AcDbText
  40
 2.399999999999999
   1
-Extintor Portatil PQS 6kg / CO2 6kg
+Extintor Portátil PQS 6kg / CO2 6kg
   7
 TECH
 100
@@ -13849,7 +13849,7 @@ AcDbText
  40
 2.399999999999999
   1
-Acionador Manual de Alarme de Incendio
+Acionador Manual de Alarme de Incêndio
   7
 TECH
 100
@@ -13903,7 +13903,7 @@ AcDbText
  40
 2.6
   1
-NOTAS TECNICAS:
+NOTAS TÉCNICAS:
   7
 TECH
 100
@@ -13959,7 +13959,7 @@ AcDbText
  40
 2.2
   1
-2. Tubulacoes em aco carbono ASTM A53 Sch40 pintadas
+2. Tubulações em aço carbono ASTM A53 Sch40 pintadas
   7
 TECH
 100
@@ -13987,7 +13987,7 @@ AcDbText
  40
 2.2
   1
-   em vermelho seguranca (Munsell 5R 4/14).
+   em vermelho segurança (Munsell 5R 4/14).
   7
 TECH
 100
@@ -14015,7 +14015,7 @@ AcDbText
  40
 2.2
   1
-3. Teste hidrostatico a 14 bar por 2 horas sem vazamento.
+3. Teste hidrostático a 14 bar por 2 horas sem vazamento.
   7
 TECH
 100
@@ -14043,7 +14043,7 @@ AcDbText
  40
 2.2
   1
-4. Casa de Bombas com TRF 120 min e drenagem propria.
+4. Casa de Bombas com TRF 120 min e drenagem própria.
   7
 TECH
 100
@@ -14071,7 +14071,7 @@ AcDbText
  40
 2.2
   1
-5. Alimentacao eletrica da BP-01 independente do QGBT.
+5. Alimentação elétrica da BP-01 independente do QGBT.
   7
 TECH
 100
@@ -14099,7 +14099,7 @@ AcDbText
  40
 2.2
   1
-6. Dimensoes em milimetros (mm), salvo indicacao.
+6. Dimensões em milímetros (mm), salvo indicação.
   7
 TECH
 100
@@ -14319,7 +14319,7 @@ AcDbText
  40
 3.299999999999999
   1
-PROJETO DE PREVENCAO E COMBATE A INCENDIO
+PROJETO DE PREVENÇÃO E COMBATE A INCÊNDIO
   7
 TECH
  72
@@ -14357,7 +14357,7 @@ AcDbText
  40
 2.299999999999999
   1
-EDIFICACAO INDUSTRIAL / COMERCIAL - NBR 13714 / 10897
+EDIFICAÇÃO INDUSTRIAL / COMERCIAL - NBR 13714 / 10897
   7
 TECH
  72
@@ -14395,7 +14395,7 @@ AcDbText
  40
 2.1
   1
-CONTEUDO:
+CONTEÚDO:
   7
 TECH
 100
@@ -14461,7 +14461,7 @@ AcDbText
  40
 2.1
   1
-RESPONSAVEL TECNICO:
+RESPONSÁVEL TÉCNICO:
   7
 TECH
 100
@@ -14489,7 +14489,7 @@ AcDbText
  40
 2.799999999999999
   1
-Augusto Rodrigues Canedo - Eng. Mecanico (CREA)
+Augusto Rodrigues Canedo - Eng. Mecânico (CREA)
   7
 TECH
 100
@@ -14517,7 +14517,7 @@ AcDbText
  40
 2.2
   1
-DISCIPLINA: PCI / HIDRAULICA
+DISCIPLINA: PCI / HIDRÁULICA
   7
 TECH
 100

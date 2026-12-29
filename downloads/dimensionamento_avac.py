@@ -39,15 +39,15 @@ def diam_eq_huebscher(a_mm: float, b_mm: float) -> float:
 
 
 def calcular_zonas() -> pd.DataFrame:
-    # Edificio comercial no Rio de Janeiro (35 C TBS / 25.5 C TBU - NBR 16401)
+    # Edifício comercial no Rio de Janeiro (35 C TBS / 25.5 C TBU - NBR 16401)
     zonas = [
-        ("Z01 - Recepcao e Lobby", 185, 28, 8900, 2220, 2600, 2100, 1820, 7400, 6200),
+        ("Z01 - Recepção e Lobby", 185, 28, 8900, 2220, 2600, 2100, 1820, 7400, 6200),
         ("Z02 - Open Space Norte", 420, 52, 18400, 4620, 9360, 3900, 3120, 11800, 9800),
         ("Z03 - Open Space Sul", 390, 48, 12900, 4290, 8640, 3600, 2880, 10900, 9050),
-        ("Z04 - Salas de Reuniao", 145, 32, 5400, 1740, 2400, 2400, 1920, 7250, 6020),
+        ("Z04 - Salas de Reunião", 145, 32, 5400, 1740, 2400, 2400, 1920, 7250, 6020),
         ("Z05 - Diretoria e Salas", 160, 14, 6800, 1760, 2800, 1050, 840, 3800, 3150),
-        ("Z06 - Sala Tecnica / TI", 55, 2, 1650, 660, 12500, 150, 120, 950, 780),
-        ("Z07 - Auditorio", 210, 75, 6200, 2520, 3200, 5625, 4500, 15600, 12950),
+        ("Z06 - Sala Técnica / TI", 55, 2, 1650, 660, 12500, 150, 120, 950, 780),
+        ("Z07 - Auditório", 210, 75, 6200, 2520, 3200, 5625, 4500, 15600, 12950),
     ]
     rows = []
     for nome, area, pessoas, q_env, q_ilum, q_eq, q_oc_s, q_oc_l, q_ae_s, q_ae_l in zonas:
@@ -75,10 +75,10 @@ def calcular_zonas() -> pd.DataFrame:
 
 def dimensionar_duto_perda_constante(q_m3h: float, dp_alvo_pa_m: float = 0.60,
                                      v_max_ms: float = 7.5, alt_max_mm: int = 600):
-    """Dimensiona duto retangular comercial (multiplos de 50 mm) pelo metodo da perda
+    """Dimensiona duto retangular comercial (múltiplos de 50 mm) pelo método da perda
     de carga constante (ASHRAE / NBR 16401), combinando Colebrook-White e Huebscher."""
     q_m3s = q_m3h / 3600.0
-    # 1) Diametro circular equivalente necessario para dP/L = dp_alvo (bissecao)
+    # 1) Diâmetro circular equivalente necessário para dP/L = dp_alvo (bisseção)
     lo, hi = 0.10, 2.50
     for _ in range(50):
         mid = 0.5 * (lo + hi)
@@ -92,7 +92,7 @@ def dimensionar_duto_perda_constante(q_m3h: float, dp_alvo_pa_m: float = 0.60,
             hi = mid
     deq_req_mm = 0.5 * (lo + hi) * 1000.0
 
-    # 2) Selecao de secao retangular comercial (multiplos de 50 mm, razao de aspecto <= 3.5)
+    # 2) Seleção de seção retangular comercial (múltiplos de 50 mm, razão de aspecto <= 3.5)
     melhor = None
     for alt in range(200, alt_max_mm + 1, 50):
         for larg in range(alt, int(alt * 3.5) + 1, 50):
@@ -112,9 +112,9 @@ def dimensionar_duto_perda_constante(q_m3h: float, dp_alvo_pa_m: float = 0.60,
 
 
 def calcular_dutos(df_z: pd.DataFrame) -> pd.DataFrame:
-    # Divisao de vazao justificada pelas zonas atendidas (T1 + T2 + T6 = 100% da vazao total):
-    #   T1 (Ala Norte / Escritorios): Z02 + Z04 + Z05
-    #   T2 (Ala Sul / Publico):       Z01 + Z03 + Z07
+    # Divisão de vazão justificada pelas zonas atendidas (T1 + T2 + T6 = 100% da vazão total):
+    #   T1 (Ala Norte / Escritórios): Z02 + Z04 + Z05
+    #   T2 (Ala Sul / Público):       Z01 + Z03 + Z07
     #   T6 (Dedicado TI):             Z06
     q_t1 = float(df_z.loc[[1, 3, 4], "vazao_ar_m3h"].sum())
     q_t2 = float(df_z.loc[[0, 2, 6], "vazao_ar_m3h"].sum())
@@ -123,8 +123,8 @@ def calcular_dutos(df_z: pd.DataFrame) -> pd.DataFrame:
         ("T2 - Tronco Ala Sul (Z01+Z03+Z07)", q_t2, 20.0, 7.5, 600),
         ("T3 - Ramal Open Space Norte (Z02)", float(df_z.loc[1, "vazao_ar_m3h"]), 24.0, 6.5, 500),
         ("T4 - Ramal Open Space Sul (Z03)", float(df_z.loc[2, "vazao_ar_m3h"]), 22.0, 6.5, 500),
-        ("T5 - Ramal Auditorio (Z07)", float(df_z.loc[6, "vazao_ar_m3h"]), 19.0, 5.5, 450),
-        ("T6 - Ramal Sala Tecnica / TI (Z06)", float(df_z.loc[5, "vazao_ar_m3h"]), 12.0, 5.5, 400),
+        ("T5 - Ramal Auditório (Z07)", float(df_z.loc[6, "vazao_ar_m3h"]), 19.0, 5.5, 450),
+        ("T6 - Ramal Sala Técnica / TI (Z06)", float(df_z.loc[5, "vazao_ar_m3h"]), 12.0, 5.5, 400),
     ]
     rows = []
     for nome, q_m3h, comp, v_lim, h_max in trechos_spec:
@@ -146,7 +146,7 @@ def calcular_agua_gelada(df_z: pd.DataFrame) -> pd.DataFrame:
         ("CAG-01 - Barrilete Chiller/Bomba", q_tot_ls, 102.3, 14.0, 6.2),
         ("CAG-02 - Prumada Principal Ida/Volta", q_tot_ls, 102.3, 46.0, 4.8),
         ("CAG-03 - Ramal Pavimento Tipo", q_tot_ls * 0.65, 77.9, 32.0, 3.6),
-        ("CAG-04 - Sub-ramal Fancoil Critico", float(df_z.loc[1, "vazao_agua_ls"]), 52.5, 22.0, 5.4),
+        ("CAG-04 - Sub-ramal Fancoil Crítico", float(df_z.loc[1, "vazao_agua_ls"]), 52.5, 22.0, 5.4),
     ]
     rows = []
     for nome, q_ls, d_mm, comp_m, k_loc in trechos:
@@ -171,7 +171,7 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
     wb = Workbook()
     wb.properties.creator = "Augusto Rodrigues Canedo"
     wb.properties.lastModifiedBy = "Augusto Rodrigues Canedo"
-    wb.properties.title = "Dimensionamento Termico e Hidraulico AVAC - NBR 16401"
+    wb.properties.title = "Dimensionamento Térmico e Hidráulico AVAC - NBR 16401"
 
     hdr_fill = PatternFill("solid", fgColor="1E3A5F")
     tot_fill = PatternFill("solid", fgColor="DBEAFE")
@@ -185,10 +185,10 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
     ws1 = wb.active
     ws1.title = "Carga_Termica"
     h1 = [
-        "Zona", "Area (m2)", "Ocupantes", "Envolvente (W)", "Iluminacao (W)", "Equipamentos (W)",
+        "Zona", "Área (m2)", "Ocupantes", "Envolvente (W)", "Iluminação (W)", "Equipamentos (W)",
         "Ocup. Sens (W)", "Ocup. Lat (W)", "Ar Ext. Sens (W)", "Ar Ext. Lat (W)",
-        "Carga Sensivel (kW)", "Carga Latente (kW)", "Carga Total (kW)", "Carga (TR)",
-        "W/m2", "Vazao Ar (m3/h)", "Vazao Agua Gelada (L/s)"
+        "Carga Sensível (kW)", "Carga Latente (kW)", "Carga Total (kW)", "Carga (TR)",
+        "W/m2", "Vazão Ar (m3/h)", "Vazão Água Gelada (L/s)"
     ]
     ws1.append(h1)
     for c in range(1, len(h1) + 1):
@@ -226,7 +226,7 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
         ws1.cell(rn, 17).number_format = "0.000"
 
     tr_row = nz + 2
-    ws1.cell(tr_row, 1, "TOTAL EDIFICACAO")
+    ws1.cell(tr_row, 1, "TOTAL EDIFICAÇÃO")
     for c in range(2, 18):
         col_l = get_column_letter(c)
         if c == 15:
@@ -247,7 +247,7 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
         cell.border = border
 
     ws2 = wb.create_sheet("Rede_Dutos")
-    h2 = ["Trecho", "Vazao (m3/h)", "Largura (mm)", "Altura (mm)", "Comp. (m)",
+    h2 = ["Trecho", "Vazão (m3/h)", "Largura (mm)", "Altura (mm)", "Comp. (m)",
           "Diam. Eq. Huebscher (mm)", "Velocidade (m/s)", "dP unit. (Pa/m)", "dP Trecho (Pa)"]
     ws2.append(h2)
     for c in range(1, len(h2) + 1):
@@ -272,7 +272,7 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
         ws2.cell(rn, 9).number_format = "0.0"
 
     ws3 = wb.create_sheet("Rede_Agua_Gelada")
-    h3 = ["Trecho", "Vazao (L/s)", "DN Int (mm)", "Comp. (m)", "Soma K",
+    h3 = ["Trecho", "Vazão (L/s)", "DN Int (mm)", "Comp. (m)", "Soma K",
           "Velocidade (m/s)", "Reynolds", "f (Colebrook)", "hf Dist. (m.c.a.)",
           "hf Loc. (m.c.a.)", "hf Total (m.c.a.)"]
     ws3.append(h3)
@@ -303,9 +303,9 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
             ws3.cell(rn, c).number_format = "0.000"
 
     eq_row = nh + 3
-    ws3.cell(eq_row, 1, "Perda de Carga Tubulacao Critica (m.c.a.)").font = bold_font
+    ws3.cell(eq_row, 1, "Perda de Carga Tubulação Crítica (m.c.a.)").font = bold_font
     ws3.cell(eq_row, 11, f"=SUM(K2:K{nh+1})").number_format = "0.00"
-    ws3.cell(eq_row + 1, 1, "Evaporador Chiller + Serpentina + Valvula (m.c.a.)").font = reg_font
+    ws3.cell(eq_row + 1, 1, "Evaporador Chiller + Serpentina + Válvula (m.c.a.)").font = reg_font
     ws3.cell(eq_row + 1, 11, 11.40).number_format = "0.00"
     ws3.cell(eq_row + 2, 1, "AMT de Projeto com Margem 10% (m.c.a.)").font = bold_font
     ws3.cell(eq_row + 2, 11, f"=(K{eq_row}+K{eq_row+1})*1.10").number_format = "0.00"
@@ -313,14 +313,14 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
     ws3.cell(eq_row + 2, 11).font = bold_font
 
     ws4 = wb.create_sheet("Selecao_Equipamentos")
-    ws4.append(["Equipamento", "Especificacao Selecionada", "Capacidade / Ponto de Trabalho", "Observacao"])
+    ws4.append(["Equipamento", "Especificação Selecionada", "Capacidade / Ponto de Trabalho", "Observação"])
     for c in range(1, 5):
         ws4.cell(1, c).fill = hdr_fill
         ws4.cell(1, c).font = hdr_font
-    ws4.append(["Chiller Condensacao a Ar", "2x Chiller Parafuso Inverter (2x60%)", "=Carga_Termica!N9*1.10", "TR totais com margem de seguranca 10%"])
-    ws4.append(["Bombas Agua Gelada (BAG)", "2x Bomba Centrifuga Monobloco (1 op + 1 res)", "=Carga_Termica!Q9", "Vazao nominal em L/s com inversor de frequencia"])
-    ws4.append(["Altura Manometrica Bomba", "Ponto de operacao no circuito critico", "=Rede_Agua_Gelada!K9", "AMT em m.c.a. incluindo equipamentos e margem"])
-    ws4.append(["Climatizadores / Fancoils", "7 climatizadores zonais com valvula 2 vias proporcional", "=Carga_Termica!P9", "Vazao total de insuflamento em m3/h"])
+    ws4.append(["Chiller Condensação a Ar", "2x Chiller Parafuso Inverter (2x60%)", "=Carga_Termica!N9*1.10", "TR totais com margem de segurança 10%"])
+    ws4.append(["Bombas Água Gelada (BAG)", "2x Bomba Centrífuga Monobloco (1 op + 1 res)", "=Carga_Termica!Q9", "Vazão nominal em L/s com inversor de frequência"])
+    ws4.append(["Altura Manométrica Bomba", "Ponto de operação no circuito crítico", "=Rede_Agua_Gelada!K9", "AMT em m.c.a. incluindo equipamentos e margem"])
+    ws4.append(["Climatizadores / Fancoils", "7 climatizadores zonais com válvula 2 vias proporcional", "=Carga_Termica!P9", "Vazão total de insuflamento em m3/h"])
 
     for sheet in wb.worksheets:
         for col in sheet.columns:
@@ -339,15 +339,15 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     df_plot = df_z.sort_values("q_total_kw", ascending=True)
     y = np.arange(len(df_plot))
     ax1.set_facecolor("#ffffff")
-    ax1.barh(y, df_plot["q_sens_kw"], color="#1e3a5f", height=0.58, label="Carga Sensivel (kW)")
+    ax1.barh(y, df_plot["q_sens_kw"], color="#1e3a5f", height=0.58, label="Carga Sensível (kW)")
     ax1.barh(y, df_plot["q_lat_kw"], left=df_plot["q_sens_kw"], color="#0d9488", height=0.58, label="Carga Latente (kW)")
     for i, (_, r) in enumerate(df_plot.iterrows()):
         ax1.text(r["q_total_kw"] + 0.9, i, f"{r['q_total_kw']:.1f} kW ({r['q_tr']:.1f} TR)",
                  va="center", fontsize=8.8, color="#0f172a", fontweight="bold")
     ax1.set_yticks(y)
     ax1.set_yticklabels(df_plot["zona"], fontsize=9.2, color="#1e293b")
-    ax1.set_xlabel("Carga Termica (kW)", fontsize=10, color="#334155")
-    ax1.set_title("Distribuicao de Carga Termica por Zona", fontsize=12, fontweight="bold", color="#0f172a", loc="left", pad=10)
+    ax1.set_xlabel("Carga Térmica (kW)", fontsize=10, color="#334155")
+    ax1.set_title("Distribuição de Carga Térmica por Zona", fontsize=12, fontweight="bold", color="#0f172a", loc="left", pad=10)
     ax1.set_xlim(0, df_plot["q_total_kw"].max() * 1.28)
     ax1.grid(axis="x", color="#e2e8f0", linestyle="--", linewidth=0.8)
     ax1.spines["top"].set_visible(False)
@@ -377,9 +377,9 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     ax2.axhline(amt_proj, color="#94a3b8", lw=0.9, ls=":")
     ax2.set_xlim(0, q_nom * 1.40)
     ax2.set_ylim(0, h0 * 1.12)
-    ax2.set_xlabel("Vazao de Agua Gelada (L/s)", fontsize=10, color="#334155")
-    ax2.set_ylabel("Altura Manometrica Total — AMT (m.c.a.)", fontsize=10, color="#334155")
-    ax2.set_title("Curva do Sistema vs Bomba de Agua Gelada (7/12 C)", fontsize=12, fontweight="bold", color="#0f172a", loc="left", pad=10)
+    ax2.set_xlabel("Vazão de Água Gelada (L/s)", fontsize=10, color="#334155")
+    ax2.set_ylabel("Altura Manométrica Total — AMT (m.c.a.)", fontsize=10, color="#334155")
+    ax2.set_title("Curva do Sistema vs Bomba de Água Gelada (7/12 C)", fontsize=12, fontweight="bold", color="#0f172a", loc="left", pad=10)
     ax2.grid(True, color="#e2e8f0", linestyle="--", linewidth=0.8)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -388,10 +388,10 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     tot_kw = df_z["q_total_kw"].sum()
     tot_tr = df_z["q_tr"].sum()
     tot_ar = df_z["vazao_ar_m3h"].sum()
-    fig.suptitle("Dimensionamento Termico e Hidraulico AVAC — Edificio Comercial (ASHRAE / NBR 16401)",
+    fig.suptitle("Dimensionamento Térmico e Hidráulico AVAC — Edifício Comercial (ASHRAE / NBR 16401)",
                  fontsize=14.5, fontweight="bold", color="#0f172a", x=0.04, ha="left", y=0.955)
     fig.text(0.04, 0.908,
-             f"Area climatizada: {int(df_z['area_m2'].sum())} m2  |  Carga total: {tot_kw:.1f} kW ({tot_tr:.1f} TR)  |  "
+             f"Área climatizada: {int(df_z['area_m2'].sum())} m2  |  Carga total: {tot_kw:.1f} kW ({tot_tr:.1f} TR)  |  "
              f"Insuflamento: {tot_ar:,.0f} m3/h  |  CAG: {q_nom:.2f} L/s @ {amt_proj:.1f} m.c.a.",
              fontsize=9.8, color="#475569")
 
@@ -408,6 +408,6 @@ if __name__ == "__main__":
 
     amt = (df_h["hf_total_mca"].sum() + 11.40) * 1.10
     print(f"Carga total: {df_z['q_total_kw'].sum():.2f} kW ({df_z['q_tr'].sum():.2f} TR)")
-    print(f"Vazao ar total: {df_z['vazao_ar_m3h'].sum():.0f} m3/h")
-    print(f"Vazao agua gelada: {df_z['vazao_agua_ls'].sum():.3f} L/s | AMT projeto: {amt:.2f} m.c.a.")
-    print(f"Perda carga critica tubulacao: {df_h['hf_total_mca'].sum():.2f} m.c.a.")
+    print(f"Vazão ar total: {df_z['vazao_ar_m3h'].sum():.0f} m3/h")
+    print(f"Vazão água gelada: {df_z['vazao_agua_ls'].sum():.3f} L/s | AMT projeto: {amt:.2f} m.c.a.")
+    print(f"Perda carga crítica tubulação: {df_h['hf_total_mca'].sum():.2f} m.c.a.")

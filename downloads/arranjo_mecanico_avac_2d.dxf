@@ -26345,7 +26345,7 @@ AcDbText
  40
 135.0
   1
-AREA RETIRADA TUBOS (3400 mm)
+ÁREA RETIRADA TUBOS (3400 mm)
   7
 TECH
  72
@@ -26471,7 +26471,7 @@ AcDbText
  40
 135.0
   1
-AREA RETIRADA TUBOS (3400 mm)
+ÁREA RETIRADA TUBOS (3400 mm)
   7
 TECH
  72
@@ -27883,7 +27883,7 @@ AcDbText
  40
 130.0
   1
-AREA NR-10 (1200 mm)
+ÁREA NR-10 (1200 mm)
  50
 90.0
   7
@@ -30525,7 +30525,7 @@ AcDbText
  40
 250.0
   1
-CASA DE MAQUINAS AVAC - PAVIMENTO TECNICO (P.D. = 4,50 m)
+CASA DE MÁQUINAS AVAC - PAVIMENTO TÉCNICO (P.D. = 4,50 m)
   7
 TECH
  72
@@ -32325,7 +32325,7 @@ AcDbText
  40
 2.799999999999999
   1
-DESCRICAO
+DESCRIÇÃO
   7
 TECH
  72
@@ -32503,7 +32503,7 @@ AcDbText
  40
 2.5
   1
-Chiller Parafuso Cond. Agua
+Chiller Parafuso Cond. Água
   7
 TECH
 100
@@ -32661,7 +32661,7 @@ AcDbText
  40
 2.5
   1
-Bomba Agua Gelada (Op.)
+Bomba Água Gelada (Op.)
   7
 TECH
 100
@@ -32819,7 +32819,7 @@ AcDbText
  40
 2.5
   1
-Bomba Agua Gelada (Res.)
+Bomba Água Gelada (Res.)
   7
 TECH
 100
@@ -33293,7 +33293,7 @@ AcDbText
  40
 2.5
   1
-Tanque de Expansao Fechado
+Tanque de Expansão Fechado
   7
 TECH
 100
@@ -33451,7 +33451,7 @@ AcDbText
  40
 2.5
   1
-Quadro Eletrico AVAC
+Quadro Elétrico AVAC
   7
 TECH
 100
@@ -33767,7 +33767,7 @@ AcDbText
  40
 2.5
   1
-Valvulas Gaveta / Retencao
+Válvulas Gaveta / Retenção
   7
 TECH
 100
@@ -33999,7 +33999,7 @@ AcDbText
  40
 2.6
   1
-Tubulacao Agua Gelada - Fornecimento (DN200)
+Tubulação Água Gelada - Fornecimento (DN200)
   7
 TECH
 100
@@ -34055,7 +34055,7 @@ AcDbText
  40
 2.6
   1
-Tubulacao Agua Gelada - Retorno (DN200)
+Tubulação Água Gelada - Retorno (DN200)
   7
 TECH
 100
@@ -34247,7 +34247,7 @@ AcDbText
  40
 2.6
   1
-Area Livre Manutencao / Retirada Tubos / NR-10
+Área Livre Manutenção / Retirada Tubos / NR-10
   7
 TECH
 100
@@ -34355,7 +34355,7 @@ AcDbText
  40
 3.0
   1
-NOTAS TECNICAS:
+NOTAS TÉCNICAS:
   7
 TECH
 100
@@ -34383,7 +34383,7 @@ AcDbText
  40
 2.5
   1
-1. Cotas em milimetros (mm), salvo indicacao.
+1. Cotas em milímetros (mm), salvo indicação.
   7
 TECH
 100
@@ -34411,7 +34411,7 @@ AcDbText
  40
 2.5
   1
-2. Tubulacao AG em aco carbono Sch40 c/ isolamento
+2. Tubulação AG em aço carbono Sch40 c/ isolamento
   7
 TECH
 100
@@ -34439,7 +34439,7 @@ AcDbText
  40
 2.5
   1
-   em espuma elastomerica 32 mm + aluminio.
+   em espuma elastomérica 32 mm + alumínio.
   7
 TECH
 100
@@ -34467,7 +34467,7 @@ AcDbText
  40
 2.5
   1
-3. Bases de inercia em concreto H=150 mm c/
+3. Bases de inércia em concreto H=150 mm c/
   7
 TECH
 100
@@ -34523,7 +34523,7 @@ AcDbText
  40
 2.5
   1
-4. Prever valvulas de balanceamento e tomadas de
+4. Prever válvulas de balanceamento e tomadas de
   7
 TECH
 100
@@ -34551,7 +34551,7 @@ AcDbText
  40
 2.5
   1
-   pressao/temperatura em todas as entradas/saidas.
+   pressão/temperatura em todas as entradas/saídas.
   7
 TECH
 100
@@ -34635,7 +34635,7 @@ AcDbText
  40
 2.5
   1
-7. Projeto demonstrativo de portfolio tecnico.
+7. Projeto demonstrativo de portfólio técnico.
   7
 TECH
 100
@@ -34867,7 +34867,7 @@ AcDbText
  40
 3.0
   1
-ENGENHEIRO MECANICO  |  CREA ATIVO
+ENGENHEIRO MECÂNICO  |  CREA ATIVO
   7
 TECH
  72
@@ -34905,7 +34905,7 @@ AcDbText
  40
 2.399999999999999
   1
-TITULO DO PROJETO:
+TÍTULO DO PROJETO:
   7
 TECH
 100
@@ -34933,7 +34933,7 @@ AcDbText
  40
 4.2
   1
-CASA DE MAQUINAS AVAC (300 TR)
+CASA DE MÁQUINAS AVAC (300 TR)
   7
 TECH
  72
@@ -34971,7 +34971,7 @@ AcDbText
  40
 3.0
   1
-PLANTA DE ARRANJO MECANICO - AGUA GELADA E DUTOS
+PLANTA DE ARRANJO MECÂNICO - ÁGUA GELADA E DUTOS
   7
 TECH
  72
@@ -35037,7 +35037,7 @@ AcDbText
  40
 3.1
   1
-AVAC / UTILIDADES MECANICAS
+AVAC / UTILIDADES MECÂNICAS
   7
 TECH
 100
@@ -35177,7 +35177,7 @@ AcDbText
  40
 2.299999999999999
   1
-REVISAO:
+REVISÃO:
   7
 TECH
 100

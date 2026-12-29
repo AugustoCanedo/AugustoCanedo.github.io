@@ -12,13 +12,13 @@ PNG_OUT = os.path.join(BASE_DIR, "preview_inspecoes_rnc.png")
 
 def criar_dataset() -> pd.DataFrame:
     rng = np.random.default_rng(77)
-    obras = ["Hospital Sul", "Torre Corporativa RJ", "Centro Logistico DUQ", "Laboratorio Universitario"]
-    disciplinas = ["AVAC", "PCI", "Hidrossanitario", "Eletrica"]
+    obras = ["Hospital Sul", "Torre Corporativa RJ", "Centro Logístico DUQ", "Laboratório Universitário"]
+    disciplinas = ["AVAC", "PCI", "Hidrossanitário", "Elétrica"]
     prob_disc = [0.38, 0.31, 0.19, 0.12]
-    severidades = ["Critica", "Alta", "Media", "Baixa"]
+    severidades = ["Crítica", "Alta", "Média", "Baixa"]
     prob_sev = [0.18, 0.34, 0.33, 0.15]
-    sla_dias = {"Critica": 2, "Alta": 5, "Media": 10, "Baixa": 15}
-    empreiteiras = ["ClimaTech Instalacoes", "FireSafe Engenharia", "HidroSul Montagens", "AlfaMEP Obras"]
+    sla_dias = {"Crítica": 2, "Alta": 5, "Média": 10, "Baixa": 15}
+    empreiteiras = ["ClimaTech Instalações", "FireSafe Engenharia", "HidroSul Montagens", "AlfaMEP Obras"]
 
     rows = []
     base_date = pd.Timestamp("2026-04-01")
@@ -26,7 +26,7 @@ def criar_dataset() -> pd.DataFrame:
         disc = str(rng.choice(disciplinas, p=prob_disc))
         sev = str(rng.choice(severidades, p=prob_sev))
         if disc == "AVAC":
-            emp = str(rng.choice(["ClimaTech Instalacoes", "AlfaMEP Obras"], p=[0.65, 0.35]))
+            emp = str(rng.choice(["ClimaTech Instalações", "AlfaMEP Obras"], p=[0.65, 0.35]))
         elif disc == "PCI":
             emp = str(rng.choice(["FireSafe Engenharia", "AlfaMEP Obras"], p=[0.70, 0.30]))
         else:
@@ -39,12 +39,12 @@ def criar_dataset() -> pd.DataFrame:
         if i > 52:
             d_ab = pd.Timestamp("2026-12-28") - pd.Timedelta(days=int(rng.integers(2, 24)))
             prazo = d_ab + pd.Timedelta(days=sla_dias[sev])
-            status = str(rng.choice(["Aberta", "Em Correcao"]))
+            status = str(rng.choice(["Aberta", "Em Correção"]))
             d_enc = ""
         else:
             status = "Encerrada"
             # Empreiteira HidroSul e AlfaMEP atrasam mais
-            fator = {"ClimaTech Instalacoes": 0.85, "FireSafe Engenharia": 0.95,
+            fator = {"ClimaTech Instalações": 0.85, "FireSafe Engenharia": 0.95,
                      "AlfaMEP Obras": 1.18, "HidroSul Montagens": 1.32}[emp]
             dias_real = max(1, int(round(sla_dias[sev] * fator * rng.uniform(0.65, 1.35))))
             d_enc = (d_ab + pd.Timedelta(days=dias_real)).strftime("%Y-%m-%d")
@@ -104,10 +104,10 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     ax_arch.set_facecolor("#ffffff")
     ax_arch.axis("off")
     etapas = [
-        ("1. Campo (Power Apps)", "Checklist AVAC/PCI + Foto\nValidacao obrigatoria", "#1e3a5f"),
+        ("1. Campo (Power Apps)", "Checklist AVAC/PCI + Foto\nValidação obrigatória", "#1e3a5f"),
         ("2. Roteamento (Automate)", "Switch Severidade\nSLA 48h / 5d / 10d / 15d", "#0f766e"),
-        ("3. Evidencia & Log (M365)", "Relatorio PDF automatico\nLog em lista SharePoint", "#334155"),
-        ("4. Escalonamento SLA", "Alerta automatico gerencia\nse RNC vencer prazo", "#c2410c"),
+        ("3. Evidência & Log (M365)", "Relatório PDF automático\nLog em lista SharePoint", "#334155"),
+        ("4. Escalonamento SLA", "Alerta automático gerência\nse RNC vencer prazo", "#c2410c"),
     ]
     for i, (tit, sub, cor) in enumerate(etapas):
         x0 = 0.02 + i * 0.252
@@ -120,7 +120,7 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
                              xycoords=ax_arch.transAxes, textcoords=ax_arch.transAxes,
                              arrowprops=dict(arrowstyle="->", color="#475569", lw=2.0))
 
-    # Painel inferior esquerdo: Volume e Reincidencia por Disciplina
+    # Painel inferior esquerdo: Volume e Reincidência por Disciplina
     ax1 = fig.add_subplot(gs[1, 0])
     ax1.set_facecolor("#ffffff")
     x = np.arange(len(df_disc))
@@ -133,13 +133,13 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     ax1.set_xticklabels(df_disc["disciplina"], fontsize=9.5, color="#1e293b")
     ax1.set_ylabel("Quantidade de RNCs", fontsize=9.8, color="#334155")
     ax1.set_ylim(0, df_disc["total_rncs"].max() * 1.25)
-    ax1.set_title("Volume e Reincidencia de RNCs por Disciplina", fontsize=11.5, fontweight="bold", color="#0f172a", loc="left", pad=8)
+    ax1.set_title("Volume e Reincidência de RNCs por Disciplina", fontsize=11.5, fontweight="bold", color="#0f172a", loc="left", pad=8)
     ax1.grid(axis="y", color="#e2e8f0", linestyle="--")
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.legend(frameon=True, facecolor="#ffffff", edgecolor="#cbd5e1", fontsize=8.8)
 
-    # Painel inferior direito: Aderencia ao SLA e Tempo Medio por Empreiteira
+    # Painel inferior direito: Aderência ao SLA e Tempo Médio por Empreiteira
     ax2 = fig.add_subplot(gs[1, 1])
     ax2.set_facecolor("#ffffff")
     y = np.arange(len(df_emp))
@@ -147,12 +147,12 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     ax2.barh(y, df_emp["sla_pct"], color=cores_sla, height=0.52)
     ax2.axvline(80, color="#475569", lw=1.2, ls="--", label="Meta SLA (80%)")
     for i, r in df_emp.iterrows():
-        ax2.text(r["sla_pct"] + 1.5, i, f"{r['sla_pct']:.1f}%  (media {r['tempo_medio_d']:.1f} d)",
+        ax2.text(r["sla_pct"] + 1.5, i, f"{r['sla_pct']:.1f}%  (média {r['tempo_medio_d']:.1f} d)",
                  va="center", fontsize=8.8, color="#0f172a", fontweight="bold")
     ax2.set_yticks(y)
     ax2.set_yticklabels(df_emp["empreiteira"], fontsize=9.2, color="#1e293b")
     ax2.set_xlim(0, 118)
-    ax2.set_xlabel("Aderencia ao SLA de Encerramento (%)", fontsize=9.8, color="#334155")
+    ax2.set_xlabel("Aderência ao SLA de Encerramento (%)", fontsize=9.8, color="#334155")
     ax2.set_title("Desempenho de Encerramento por Empreiteira", fontsize=11.5, fontweight="bold", color="#0f172a", loc="left", pad=8)
     ax2.grid(axis="x", color="#e2e8f0", linestyle="--")
     ax2.spines["top"].set_visible(False)
@@ -161,10 +161,10 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
 
     vencidas = int((df_open["sit"] == "VENCIDA").sum())
     sla_geral = (df_emp["sla_pct"] * df_emp["encerradas"]).sum() / df_emp["encerradas"].sum()
-    fig.suptitle("Portal de Inspecoes de Campo e RNCs de Obras (AVAC / PCI)",
+    fig.suptitle("Portal de Inspeções de Campo e RNCs de Obras (AVAC / PCI)",
                  fontsize=14.8, fontweight="bold", color="#0f172a", x=0.07, ha="left", y=0.955)
     fig.text(0.07, 0.908,
-             f"Base: {len(df)} RNCs em 4 obras  |  Aderencia SLA geral: {sla_geral:.1f}%  |  "
+             f"Base: {len(df)} RNCs em 4 obras  |  Aderência SLA geral: {sla_geral:.1f}%  |  "
              f"RNCs abertas: {len(df_open)} ({vencidas} vencidas)",
              fontsize=9.8, color="#475569")
 
@@ -172,7 +172,7 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     plt.close(fig)
 
     print(f"Total RNCs: {len(df)} | Encerradas: {int(df_emp['encerradas'].sum())} | Abertas: {len(df_open)} (Vencidas: {vencidas})")
-    print(f"Aderencia SLA geral: {sla_geral:.1f}% | Disciplina lider: {df_disc.iloc[0]['disciplina']} ({int(df_disc.iloc[0]['total_rncs'])} RNCs)")
+    print(f"Aderência SLA geral: {sla_geral:.1f}% | Disciplina líder: {df_disc.iloc[0]['disciplina']} ({int(df_disc.iloc[0]['total_rncs'])} RNCs)")
 
 
 if __name__ == "__main__":

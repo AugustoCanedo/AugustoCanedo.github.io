@@ -1,66 +1,66 @@
--- Carga de dados operacionais CMMS (12 meses de historico)
+-- Carga de dados operacionais CMMS (12 meses de histórico)
 -- Autor: Augusto Rodrigues Canedo
 
 INSERT INTO fornecedores VALUES
 (1, 'SKF Brasil Rolamentos', 'Brasil', 12, 96.50),
-(2, 'WEG Automacao Industrial', 'Brasil', 18, 94.20),
+(2, 'WEG Automação Industrial', 'Brasil', 18, 94.20),
 (3, 'Grundfos Bombas Ltda', 'Brasil', 28, 91.80),
-(4, 'Parker Hannifin Hidraulica', 'EUA', 35, 89.40),
+(4, 'Parker Hannifin Hidráulica', 'EUA', 35, 89.40),
 (5, 'Danfoss Refrig. e Drives', 'Dinamarca', 42, 92.10),
-(6, 'Festo Pneumatica Brasil', 'Brasil', 14, 97.00);
+(6, 'Festo Pneumática Brasil', 'Brasil', 14, 97.00);
 
 INSERT INTO ativos VALUES
 ('CH-01', 'Chiller Parafuso 250 TR #01', 'Utilidades / CAG', 'A', 6200, '2019-04-12'),
 ('CH-02', 'Chiller Parafuso 250 TR #02', 'Utilidades / CAG', 'A', 5950, '2019-04-12'),
-('BG-01', 'Bomba Agua Gelada Primaria 01', 'Utilidades / CAG', 'A', 6800, '2019-05-03'),
-('BG-02', 'Bomba Agua Gelada Primaria 02', 'Utilidades / CAG', 'B', 4200, '2019-05-03'),
+('BG-01', 'Bomba Água Gelada Primária 01', 'Utilidades / CAG', 'A', 6800, '2019-05-03'),
+('BG-02', 'Bomba Água Gelada Primária 02', 'Utilidades / CAG', 'B', 4200, '2019-05-03'),
 ('CP-01', 'Compressor Parafuso 75 HP', 'Ar Comprimido', 'A', 7100, '2018-11-20'),
 ('TR-01', 'Torre de Resfriamento 300 TR', 'Utilidades / CAG', 'B', 6100, '2019-06-15'),
-('UT-01', 'UTA Sala Limpa 18.000 m3/h', 'Producao', 'A', 7400, '2020-02-10'),
+('UT-01', 'UTA Sala Limpa 18.000 m3/h', 'Produção', 'A', 7400, '2020-02-10'),
 ('CV-01', 'Correia Transportadora Linha 01', 'Envase', 'B', 5400, '2020-08-22'),
-('EX-01', 'Exaustor Centrifugo 15 CV', 'Utilidades', 'C', 4800, '2021-01-18'),
+('EX-01', 'Exaustor Centrífugo 15 CV', 'Utilidades', 'C', 4800, '2021-01-18'),
 ('AQ-01', 'Trocador de Calor a Placas 01', 'Processo', 'B', 5800, '2020-03-05');
 
 INSERT INTO pecas_criticas VALUES
-('PC-101', 'Selo Mecanico SiC/SiC DN65', 'Vedacao', 'Y', 3, 2, 3, 5, 1.40, 2850.00),
+('PC-101', 'Selo Mecânico SiC/SiC DN65', 'Vedação', 'Y', 3, 2, 3, 5, 1.40, 2850.00),
 ('PC-102', 'Rolamento Autocompensador 22216', 'Rolamentos', 'X', 1, 11, 4, 8, 2.20, 940.00),
-('PC-103', 'Inversor Frequencia 45 kW 380V', 'Eletrica', 'Z', 2, 1, 1, 2, 0.25, 14800.00),
-('PC-104', 'Valvula Expansao Eletronica EEV', 'Refrigeracao', 'Z', 5, 1, 2, 3, 0.95, 6200.00),
-('PC-105', 'Transdutor Pressao 0-25 bar 4-20mA', 'Instrumentacao', 'Y', 5, 2, 3, 5, 1.90, 1450.00),
-('PC-106', 'Kit Filtros Separador Oleo Compressor', 'Filtragem', 'X', 4, 3, 4, 7, 3.10, 1680.00),
-('PC-107', 'Correia Sincronizadora HTD 14M', 'Transmissao', 'X', 1, 14, 6, 10, 3.20, 320.00),
-('PC-108', 'Junta Borracha EPDM Trocador Placas', 'Vedacao', 'Y', 3, 22, 10, 18, 4.00, 185.00),
-('PC-109', 'Contator Potencia 95A 220V', 'Eletrica', 'Y', 2, 9, 4, 7, 1.50, 690.00),
-('PC-110', 'Valvula Solenoide 5/2 Vias 24VDC', 'Pneumatica', 'X', 6, 12, 5, 9, 2.10, 410.00),
-('PC-111', 'Sensor Temperatura PT100 Inox', 'Instrumentacao', 'X', 5, 10, 4, 8, 1.80, 390.00),
-('PC-112', 'Rotor Bronze Bomba Centrifuga', 'Hidraulica', 'Z', 3, 0, 1, 2, 0.20, 7400.00),
+('PC-103', 'Inversor Frequência 45 kW 380V', 'Elétrica', 'Z', 2, 1, 1, 2, 0.25, 14800.00),
+('PC-104', 'Válvula Expansão Eletrônica EEV', 'Refrigeração', 'Z', 5, 1, 2, 3, 0.95, 6200.00),
+('PC-105', 'Transdutor Pressão 0-25 bar 4-20mA', 'Instrumentação', 'Y', 5, 2, 3, 5, 1.90, 1450.00),
+('PC-106', 'Kit Filtros Separador Óleo Compressor', 'Filtragem', 'X', 4, 3, 4, 7, 3.10, 1680.00),
+('PC-107', 'Correia Sincronizadora HTD 14M', 'Transmissão', 'X', 1, 14, 6, 10, 3.20, 320.00),
+('PC-108', 'Junta Borracha EPDM Trocador Placas', 'Vedação', 'Y', 3, 22, 10, 18, 4.00, 185.00),
+('PC-109', 'Contator Potência 95A 220V', 'Elétrica', 'Y', 2, 9, 4, 7, 1.50, 690.00),
+('PC-110', 'Válvula Solenoide 5/2 Vias 24VDC', 'Pneumática', 'X', 6, 12, 5, 9, 2.10, 410.00),
+('PC-111', 'Sensor Temperatura PT100 Inox', 'Instrumentação', 'X', 5, 10, 4, 8, 1.80, 390.00),
+('PC-112', 'Rotor Bronze Bomba Centrífuga', 'Hidráulica', 'Z', 3, 0, 1, 2, 0.20, 7400.00),
 ('PC-113', 'Filtro Manga Bolsa F8 UTA', 'Filtragem', 'X', 6, 26, 12, 20, 6.00, 260.00),
-('PC-114', 'Acoplamento Elastico Elemento PU', 'Transmissao', 'Y', 1, 8, 3, 6, 1.20, 540.00);
+('PC-114', 'Acoplamento Elástico Elemento PU', 'Transmissão', 'Y', 1, 8, 3, 6, 1.20, 540.00);
 
 INSERT INTO ordens_servico VALUES
-(1001, 'CH-01', 'Corretiva', 'Emergencia', 'Concluida', '2026-01-14', '2026-01-15', 11.5, 2400.00),
+(1001, 'CH-01', 'Corretiva', 'Emergência', 'Concluida', '2026-01-14', '2026-01-15', 11.5, 2400.00),
 (1002, 'BG-01', 'Corretiva', 'Alta', 'Concluida', '2026-01-28', '2026-01-29', 6.0, 1350.00),
-(1003, 'CP-01', 'Preventiva', 'Media', 'Concluida', '2026-02-05', '2026-02-05', 3.5, 820.00),
-(1004, 'UT-01', 'Preventiva', 'Media', 'Concluida', '2026-02-18', '2026-02-18', 2.5, 680.00),
-(1005, 'CH-02', 'Corretiva', 'Emergencia', 'Concluida', '2026-03-07', '2026-03-09', 18.0, 3900.00),
+(1003, 'CP-01', 'Preventiva', 'Média', 'Concluida', '2026-02-05', '2026-02-05', 3.5, 820.00),
+(1004, 'UT-01', 'Preventiva', 'Média', 'Concluida', '2026-02-18', '2026-02-18', 2.5, 680.00),
+(1005, 'CH-02', 'Corretiva', 'Emergência', 'Concluida', '2026-03-07', '2026-03-09', 18.0, 3900.00),
 (1006, 'BG-01', 'Corretiva', 'Alta', 'Concluida', '2026-03-21', '2026-03-22', 7.5, 1620.00),
-(1007, 'CV-01', 'Corretiva', 'Media', 'Concluida', '2026-04-04', '2026-04-04', 4.0, 950.00),
+(1007, 'CV-01', 'Corretiva', 'Média', 'Concluida', '2026-04-04', '2026-04-04', 4.0, 950.00),
 (1008, 'CP-01', 'Corretiva', 'Alta', 'Concluida', '2026-04-19', '2026-04-20', 9.0, 1980.00),
 (1009, 'TR-01', 'Preventiva', 'Baixa', 'Concluida', '2026-05-02', '2026-05-02', 3.0, 740.00),
 (1010, 'AQ-01', 'Corretiva', 'Alta', 'Concluida', '2026-05-16', '2026-05-17', 8.5, 1850.00),
-(1011, 'CH-01', 'Corretiva', 'Emergencia', 'Concluida', '2026-06-08', '2026-06-09', 13.0, 2950.00),
-(1012, 'UT-01', 'Preditiva', 'Media', 'Concluida', '2026-06-22', '2026-06-22', 2.0, 620.00),
-(1013, 'BG-02', 'Corretiva', 'Media', 'Concluida', '2026-07-11', '2026-07-12', 5.5, 1240.00),
-(1014, 'CP-01', 'Preventiva', 'Media', 'Concluida', '2026-08-03', '2026-08-03', 3.0, 810.00),
+(1011, 'CH-01', 'Corretiva', 'Emergência', 'Concluida', '2026-06-08', '2026-06-09', 13.0, 2950.00),
+(1012, 'UT-01', 'Preditiva', 'Média', 'Concluida', '2026-06-22', '2026-06-22', 2.0, 620.00),
+(1013, 'BG-02', 'Corretiva', 'Média', 'Concluida', '2026-07-11', '2026-07-12', 5.5, 1240.00),
+(1014, 'CP-01', 'Preventiva', 'Média', 'Concluida', '2026-08-03', '2026-08-03', 3.0, 810.00),
 (1015, 'CH-01', 'Corretiva', 'Alta', 'Concluida', '2026-08-25', '2026-08-26', 10.0, 2250.00),
-(1016, 'CV-01', 'Corretiva', 'Media', 'Concluida', '2026-09-12', '2026-09-12', 4.5, 980.00),
+(1016, 'CV-01', 'Corretiva', 'Média', 'Concluida', '2026-09-12', '2026-09-12', 4.5, 980.00),
 (1017, 'EX-01', 'Corretiva', 'Baixa', 'Concluida', '2026-09-29', '2026-09-30', 5.0, 1050.00),
-(1018, 'UT-01', 'Preventiva', 'Media', 'Concluida', '2026-10-14', '2026-10-14', 2.5, 690.00),
-(1019, 'CH-02', 'Corretiva', 'Alta', 'Aguardando Peca', '2026-11-05', NULL, 0.0, 1400.00),
-(1020, 'BG-01', 'Corretiva', 'Emergencia', 'Aguardando Peca', '2026-11-18', NULL, 0.0, 1100.00),
+(1018, 'UT-01', 'Preventiva', 'Média', 'Concluida', '2026-10-14', '2026-10-14', 2.5, 690.00),
+(1019, 'CH-02', 'Corretiva', 'Alta', 'Aguardando Peça', '2026-11-05', NULL, 0.0, 1400.00),
+(1020, 'BG-01', 'Corretiva', 'Emergência', 'Aguardando Peça', '2026-11-18', NULL, 0.0, 1100.00),
 (1021, 'CP-01', 'Corretiva', 'Alta', 'Aberta', '2026-11-26', NULL, 0.0, 950.00),
-(1022, 'TR-01', 'Preventiva', 'Media', 'Aberta', '2026-12-09', NULL, 0.0, 720.00),
-(1023, 'AQ-01', 'Corretiva', 'Media', 'Aberta', '2026-12-17', NULL, 0.0, 880.00),
+(1022, 'TR-01', 'Preventiva', 'Média', 'Aberta', '2026-12-09', NULL, 0.0, 720.00),
+(1023, 'AQ-01', 'Corretiva', 'Média', 'Aberta', '2026-12-17', NULL, 0.0, 880.00),
 (1024, 'EX-01', 'Preventiva', 'Baixa', 'Aberta', '2026-12-22', NULL, 0.0, 540.00);
 
 INSERT INTO consumo_pecas VALUES

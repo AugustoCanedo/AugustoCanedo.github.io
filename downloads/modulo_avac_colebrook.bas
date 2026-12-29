@@ -2,9 +2,9 @@ Attribute VB_Name = "ModAVAC_Hidraulica"
 Option Explicit
 
 ' =============================================================================
-' Modulo VBA - Calculos Termicos e Hidraulicos para Projetos AVAC
+' Módulo VBA - Cálculos Térmicos e Hidráulicos para Projetos AVAC
 ' Autor: Augusto Rodrigues Canedo
-' Referencias: ASHRAE Fundamentals / NBR 16401
+' Referências: ASHRAE Fundamentals / NBR 16401
 ' =============================================================================
 
 Public Function FatorAtritoColebrook(ByVal Reynolds As Double, ByVal RugosidadeRel As Double) As Double
@@ -62,7 +62,7 @@ Public Function PerdaCargaDarcy(ByVal VazaoLs As Double, ByVal DiamIntMm As Doub
 End Function
 
 Public Function DiametroEquivalenteDuto(ByVal LarguraMm As Double, ByVal AlturaMm As Double) As Double
-    ' Formula de Huebscher para dutos retangulares
+    ' Fórmula de Huebscher para dutos retangulares
     If LarguraMm <= 0 Or AlturaMm <= 0 Then
         DiametroEquivalenteDuto = 0
         Exit Function
@@ -71,7 +71,7 @@ Public Function DiametroEquivalenteDuto(ByVal LarguraMm As Double, ByVal AlturaM
 End Function
 
 Public Function VazaoAguaGeladaLs(ByVal CargaKw As Double, Optional ByVal DeltaTC As Double = 5#) As Double
-    ' Vazao em L/s considerando agua a ~10 C (rho = 999.7 kg/m3, cp = 4.186 kJ/kg.K)
+    ' Vazão em L/s considerando água a ~10 C (rho = 999.7 kg/m3, cp = 4.186 kJ/kg.K)
     If CargaKw <= 0 Or DeltaTC <= 0 Then
         VazaoAguaGeladaLs = 0
         Exit Function
@@ -83,7 +83,7 @@ End Function
 Public Function DiametroCircularPerdaConstante(ByVal VazaoM3h As Double, _
                                                Optional ByVal PerdaAlvoPaM As Double = 0.60, _
                                                Optional ByVal RugosidadeMm As Double = 0.15) As Double
-    ' Metodo da perda de carga constante (ASHRAE / NBR 16401): diametro equivalente em mm
+    ' Método da perda de carga constante (ASHRAE / NBR 16401): diâmetro equivalente em mm
     Const PI_VAL As Double = 3.14159265358979
     Const RHO_AR As Double = 1.185
     Const NU_AR As Double = 0.0000156
@@ -136,8 +136,8 @@ Public Sub AtualizarResumoAVAC()
 
     Application.ScreenUpdating = True
     MsgBox "Resumo AVAC atualizado:" & vbCrLf & _
-           "- Carga Termica Total: " & Format(cargaTR, "0.0") & " TR" & vbCrLf & _
-           "- Vazao de Agua Gelada: " & Format(vazaoLs, "0.00") & " L/s" & vbCrLf & _
+           "- Carga Térmica Total: " & Format(cargaTR, "0.0") & " TR" & vbCrLf & _
+           "- Vazão de Água Gelada: " & Format(vazaoLs, "0.00") & " L/s" & vbCrLf & _
            "- AMT de Projeto: " & Format(amtMca, "0.0") & " m.c.a.", _
            vbInformation, "Dimensionamento AVAC"
 End Sub

@@ -1,6 +1,6 @@
--- Banco de Dados CMMS: Ativos, Ordens de Servico e Pecas Criticas
+-- Banco de Dados CMMS: Ativos, Ordens de Serviço e Peças Críticas
 -- Autor: Augusto Rodrigues Canedo
--- Dialeto: MySQL 8.0+ / MariaDB 10.2+ (schema compativel com carga em SQLite)
+-- Dialeto: MySQL 8.0+ / MariaDB 10.2+ (schema compatível com carga em SQLite)
 
 CREATE TABLE fornecedores (
     id_fornecedor INT PRIMARY KEY,
@@ -14,7 +14,7 @@ CREATE TABLE ativos (
     id_ativo VARCHAR(20) PRIMARY KEY,
     nome_ativo VARCHAR(120) NOT NULL,
     area_planta VARCHAR(60) NOT NULL,
-    criticidade CHAR(1) NOT NULL, -- A: Critico, B: Importante, C: Padrao
+    criticidade CHAR(1) NOT NULL, -- A: Crítico, B: Importante, C: Padrão
     horas_operacao_ano INT NOT NULL,
     data_instalacao DATE NOT NULL
 );
@@ -23,7 +23,7 @@ CREATE TABLE pecas_criticas (
     codigo_peca VARCHAR(20) PRIMARY KEY,
     descricao VARCHAR(140) NOT NULL,
     categoria VARCHAR(50) NOT NULL,
-    classe_xyz CHAR(1) NOT NULL, -- Atributo de cadastro (perfil historico de demanda: X estavel, Y moderada, Z esporadica)
+    classe_xyz CHAR(1) NOT NULL, -- Atributo de cadastro (perfil histórico de demanda: X estável, Y moderada, Z esporádica)
     id_fornecedor INT NOT NULL,
     estoque_atual INT NOT NULL,
     estoque_minimo INT NOT NULL,
@@ -37,8 +37,8 @@ CREATE TABLE ordens_servico (
     id_os INT PRIMARY KEY,
     id_ativo VARCHAR(20) NOT NULL,
     tipo_os VARCHAR(20) NOT NULL, -- Corretiva, Preventiva, Preditiva
-    prioridade VARCHAR(15) NOT NULL, -- Emergencia, Alta, Media, Baixa
-    status_os VARCHAR(20) NOT NULL, -- Concluida, Aberta, Aguardando Peca
+    prioridade VARCHAR(15) NOT NULL, -- Emergência, Alta, Média, Baixa
+    status_os VARCHAR(20) NOT NULL, -- Concluída, Aberta, Aguardando Peça
     data_abertura DATE NOT NULL,
     data_fechamento DATE,
     horas_parada DECIMAL(6,2) NOT NULL,

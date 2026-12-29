@@ -3,12 +3,12 @@ Option Explicit
 
 ' =============================================================================
 ' GerarRelatorioExecutivo.bas
-' MÃ³dulo VBA para a pasta orcamento_curva_s_engenharia.xlsx
-' Autor: Augusto Rodrigues Canedo â€” projeto demonstrativo de portfÃ³lio
+' Módulo VBA para a pasta orcamento_curva_s_engenharia.xlsx
+' Autor: Augusto Rodrigues Canedo — projeto demonstrativo de portfólio
 '
-' FunÃ§Ãµes:
+' Funções:
 '   1. Recalcula a pasta e atualiza os KPIs de EVM
-'   2. Valida variaÃ§Ãµes de custo e prazo (CPI / SPI / CV / SV)
+'   2. Valida variações de custo e prazo (CPI / SPI / CV / SV)
 '   3. Exporta um resumo executivo em PDF
 ' =============================================================================
 
@@ -35,7 +35,7 @@ Public Sub GerarRelatorioExecutivo()
     sv = CDbl(wsDash.Range("C12").Value)
 
     msg = ValidarVariacoes(cpi, spi, cv, sv)
-    wsDash.Range("A23").Value = "Ãšltima validaÃ§Ã£o: " & Format(Now, "yyyy-mm-dd hh:mm")
+    wsDash.Range("A23").Value = "Última validação: " & Format(Now, "yyyy-mm-dd hh:mm")
     wsDash.Range("A24").Value = msg
 
     pdfPath = ThisWorkbook.Path & Application.PathSeparator & _
@@ -45,12 +45,12 @@ Public Sub GerarRelatorioExecutivo()
         IncludeDocProperties:=True, IgnorePrintAreas:=False, OpenAfterPublish:=False
 
     Application.ScreenUpdating = True
-    MsgBox "RelatÃ³rio executivo gerado:" & vbCrLf & pdfPath & vbCrLf & vbCrLf & msg, vbInformation, "EVM"
+    MsgBox "Relatório executivo gerado:" & vbCrLf & pdfPath & vbCrLf & vbCrLf & msg, vbInformation, "EVM"
     Exit Sub
 
 Falha:
     Application.ScreenUpdating = True
-    MsgBox "Falha ao gerar o relatÃ³rio: " & Err.Description, vbCritical, "EVM"
+    MsgBox "Falha ao gerar o relatório: " & Err.Description, vbCritical, "EVM"
 End Sub
 
 Public Function ValidarVariacoes(ByVal cpi As Double, ByVal spi As Double, _
@@ -58,9 +58,9 @@ Public Function ValidarVariacoes(ByVal cpi As Double, ByVal spi As Double, _
     Dim partes As String
 
     If cpi >= 1 Then
-        partes = "Custo: dentro do orÃ§amento (CPI=" & Format(cpi, "0.00") & ", CV=" & Format(cv, "#,##0") & ")."
+        partes = "Custo: dentro do orçamento (CPI=" & Format(cpi, "0.00") & ", CV=" & Format(cv, "#,##0") & ")."
     Else
-        partes = "Custo: acima do orÃ§amento (CPI=" & Format(cpi, "0.00") & ", CV=" & Format(cv, "#,##0") & ")."
+        partes = "Custo: acima do orçamento (CPI=" & Format(cpi, "0.00") & ", CV=" & Format(cv, "#,##0") & ")."
     End If
 
     If spi >= 1 Then
@@ -70,7 +70,7 @@ Public Function ValidarVariacoes(ByVal cpi As Double, ByVal spi As Double, _
     End If
 
     If cpi < 0.9 Or spi < 0.9 Then
-        partes = partes & " AtenÃ§Ã£o: Ã­ndice abaixo de 0,90 â€” revisar caminho crÃ­tico e mediÃ§Ãµes."
+        partes = partes & " Atenção: índice abaixo de 0,90 — revisar caminho crítico e medições."
     End If
 
     ValidarVariacoes = partes

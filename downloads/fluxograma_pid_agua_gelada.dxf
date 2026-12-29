@@ -4005,7 +4005,7 @@ AcDbText
  40
 255.0
   1
-CIRCUITO DE CONDENSACAO
+CIRCUITO DE CONDENSAÇÃO
   7
 TECH
  72
@@ -4041,7 +4041,7 @@ AcDbText
  40
 255.0
   1
-CENTRAL DE AGUA GELADA (PRIMARIO)
+CENTRAL DE ÁGUA GELADA (PRIMÁRIO)
   7
 TECH
  72
@@ -4077,7 +4077,7 @@ AcDbText
  40
 255.0
   1
-DISTRIBUICAO SECUNDARIA E CARGA
+DISTRIBUIÇÃO SECUNDÁRIA E CARGA
   7
 TECH
  72
@@ -5031,7 +5031,7 @@ AcDbText
  40
 145.0
   1
-REPOSICAO
+REPOSIÇÃO
   7
 TECH
 100
@@ -7291,7 +7291,7 @@ AcDbText
  40
 190.0
   1
-BY-PASS HIDRAULICO DN200
+BY-PASS HIDRÁULICO DN200
  50
 90.0
   7
@@ -8035,7 +8035,7 @@ AcDbText
  40
 240.0
   1
-CARGA TERMICA
+CARGA TÉRMICA
   7
 TECH
  72
@@ -9881,7 +9881,7 @@ AcDbText
  40
 2.299999999999999
   1
-Chiller Parafuso Cond. Agua
+Chiller Parafuso Cond. Água
   7
 TECH
 100
@@ -10101,7 +10101,7 @@ AcDbText
  40
 2.299999999999999
   1
-Bomba AG Primaria (2+1 Res)
+Bomba AG Primária (2+1 Res)
   7
 TECH
 100
@@ -10211,7 +10211,7 @@ AcDbText
  40
 2.299999999999999
   1
-Bomba AG Secundaria (VFD)
+Bomba AG Secundária (VFD)
   7
 TECH
 100
@@ -10321,7 +10321,7 @@ AcDbText
  40
 2.299999999999999
   1
-Bomba Agua Condensacao
+Bomba Água Condensação
   7
 TECH
 100
@@ -10431,7 +10431,7 @@ AcDbText
  40
 2.299999999999999
   1
-Tanque Expansao Membrana
+Tanque Expansão Membrana
   7
 TECH
 100
@@ -10541,7 +10541,7 @@ AcDbText
  40
 2.299999999999999
   1
-Valvula Controle Modulante
+Válvula Controle Modulante
   7
 TECH
 100
@@ -10651,7 +10651,7 @@ AcDbText
  40
 2.299999999999999
   1
-Transm. Pressao Diferencial
+Transm. Pressão Diferencial
   7
 TECH
 100
@@ -10761,7 +10761,7 @@ AcDbText
  40
 2.299999999999999
   1
-Medidor Vazao Eletromag.
+Medidor Vazão Eletromag.
   7
 TECH
 100
@@ -10955,7 +10955,7 @@ AcDbText
  40
 2.399999999999999
   1
-Circuito Primario Agua Gelada (AGF / AGR)
+Circuito Primário Água Gelada (AGF / AGR)
   7
 TECH
 100
@@ -11011,7 +11011,7 @@ AcDbText
  40
 2.399999999999999
   1
-Circuito Secundario Variavel (VFD / Carga)
+Circuito Secundário Variável (VFD / Carga)
   7
 TECH
 100
@@ -11067,7 +11067,7 @@ AcDbText
  40
 2.399999999999999
   1
-Circuito Agua de Condensacao (AGC)
+Circuito Água de Condensação (AGC)
   7
 TECH
 100
@@ -11121,7 +11121,7 @@ AcDbText
  40
 2.399999999999999
   1
-Sinal Eletrico / Controle 4-20 mA (PLC)
+Sinal Elétrico / Controle 4-20 mA (PLC)
   7
 TECH
 100
@@ -11311,7 +11311,7 @@ AcDbText
  40
 2.5
   1
-MALHAS DE CONTROLE & CODIFICACAO:
+MALHAS DE CONTROLE & CODIFICAÇÃO:
   7
 TECH
 100
@@ -11367,7 +11367,7 @@ AcDbText
  40
 2.2
   1
-- Malha 201: Controle Pressao Dif. Secundario (PDT/VFD)
+- Malha 201: Controle Pressão Dif. Secundário (PDT/VFD)
   7
 TECH
 100
@@ -11395,7 +11395,7 @@ AcDbText
  40
 2.2
   1
-- Malha 301: Controle Temp. Condensacao + Nivel Bacia
+- Malha 301: Controle Temp. Condensação + Nível Bacia
   7
 TECH
 100
@@ -11451,7 +11451,7 @@ AcDbText
  40
 2.1
   1
-  Ex.: AGF-200-CS-I50 = Agua Gel. Forn., DN200,
+  Ex.: AGF-200-CS-I50 = Água Gel. Forn., DN200,
   7
 TECH
 100
@@ -11479,7 +11479,7 @@ AcDbText
  40
 2.1
   1
-  Aco Carbono Sch40, Isolamento Elastomerico 50mm.
+  Aço Carbono Sch40, Isolamento Elastomérico 50mm.
   7
 TECH
 100
@@ -11727,7 +11727,7 @@ AcDbText
  40
 3.2
   1
-FLUXOGRAMA DE PROCESSO E INSTRUMENTACAO (P&ID)
+FLUXOGRAMA DE PROCESSO E INSTRUMENTAÇÃO (P&ID)
   7
 TECH
  72
@@ -11765,7 +11765,7 @@ AcDbText
  40
 2.399999999999999
   1
-CENTRAL DE AGUA GELADA E UTILIDADES - ISA 5.1
+CENTRAL DE ÁGUA GELADA E UTILIDADES - ISA 5.1
   7
 TECH
  72
@@ -11803,7 +11803,7 @@ AcDbText
  40
 2.1
   1
-CONTEUDO:
+CONTEÚDO:
   7
 TECH
 100
@@ -11869,7 +11869,7 @@ AcDbText
  40
 2.1
   1
-RESPONSAVEL TECNICO:
+RESPONSÁVEL TÉCNICO:
   7
 TECH
 100
@@ -11897,7 +11897,7 @@ AcDbText
  40
 2.799999999999999
   1
-Augusto Rodrigues Canedo - Eng. Mecanico (CREA)
+Augusto Rodrigues Canedo - Eng. Mecânico (CREA)
   7
 TECH
 100

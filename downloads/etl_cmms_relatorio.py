@@ -83,7 +83,7 @@ def exportar_excel(df_abc, df_backlog, df_ativos, df_os, df_cons, path):
     wb = Workbook()
     wb.properties.creator = "Augusto Rodrigues Canedo"
     wb.properties.lastModifiedBy = "Augusto Rodrigues Canedo"
-    wb.properties.title = "CMMS - Ordens de Servico e Pecas Criticas"
+    wb.properties.title = "CMMS - Ordens de Serviço e Peças Críticas"
 
     hdr_fill = PatternFill("solid", fgColor="1E293B")
     hdr_font = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
@@ -91,7 +91,7 @@ def exportar_excel(df_abc, df_backlog, df_ativos, df_os, df_cons, path):
     thin = Side(style="thin", color="CBD5E1")
     border = Border(left=thin, right=thin, top=thin, bottom=thin)
 
-    # Aba 1: Analise_ABC_Estoque (com formulas Excel reais)
+    # Aba 1: Analise_ABC_Estoque (com fórmulas Excel reais)
     ws = wb.active
     ws.title = "Analise_ABC_Estoque"
     h1 = ["Codigo", "Descricao", "Classe XYZ", "Estoque Atual", "Ponto Pedido",
@@ -112,7 +112,7 @@ def exportar_excel(df_abc, df_backlog, df_ativos, df_os, df_cons, path):
             r["codigo_peca"], r["descricao"], r["classe_xyz"], int(r["estoque_atual"]),
             int(r["ponto_pedido"]), float(r["consumo_mensal_medio"]), int(r["lead_time_medio_dias"]),
             f"=IF(F{rn}>0,(D{rn}*30)/F{rn},0)",
-            f'=IF(D{rn}=0,"RUPTURA",IF(H{rn}<G{rn},"CRITICO",IF(D{rn}<=E{rn},"REPOR","OK")))',
+            f'=IF(D{rn}=0,"RUPTURA",IF(H{rn}<G{rn},"CRÍTICO",IF(D{rn}<=E{rn},"REPOR","OK")))',
             float(r["gasto_anual_brl"]),
             f"=SUM($J$2:J{rn})/SUM($J$2:$J${end_r})",
             f'=IF(K{rn}<=0.8,"A",IF(K{rn}<=0.95,"B","C"))'
@@ -153,7 +153,7 @@ def gerar_grafico(df_abc: pd.DataFrame, df_backlog: pd.DataFrame, path: str) -> 
                                    gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.25})
     fig.subplots_adjust(left=0.06, right=0.95, top=0.84, bottom=0.17)
 
-    # Painel 1: Pareto ABC de gasto anual em pecas
+    # Painel 1: Pareto ABC de gasto anual em peças
     ax1.set_facecolor("#1b2230")
     x = np.arange(len(df_abc))
     cores_abc = [{"A": "#f97316", "B": "#eab308", "C": "#64748b"}[c] for c in df_abc["classe_abc"]]
@@ -167,7 +167,7 @@ def gerar_grafico(df_abc: pd.DataFrame, df_backlog: pd.DataFrame, path: str) -> 
     ax1.spines["right"].set_visible(False)
     ax1.spines["left"].set_color("#334155")
     ax1.spines["bottom"].set_color("#334155")
-    ax1.set_title("Curva ABC de Gasto Anual em Pecas Sobressalentes", color="#f8fafc", fontsize=11.8, fontweight="bold", loc="left", pad=10)
+    ax1.set_title("Curva ABC de Gasto Anual em Peças Sobressalentes", color="#f8fafc", fontsize=11.8, fontweight="bold", loc="left", pad=10)
 
     ax1_r = ax1.twinx()
     ax1_r.plot(x, df_abc["pct_acum"] * 100.0, color="#38bdf8", marker="o", ms=4.5, lw=2.0, zorder=3)
@@ -192,7 +192,7 @@ def gerar_grafico(df_abc: pd.DataFrame, df_backlog: pd.DataFrame, path: str) -> 
     sizes = np.clip(df_abc["gasto_anual_brl"] / 45.0, 50, 420)
     ax2.scatter(df_abc["lead_time_medio_dias"], df_abc["cobertura_dias"], s=sizes, c=risco_cor, alpha=0.88, edgecolors="#0f172a", lw=0.8, zorder=3)
     lim = max(df_abc["lead_time_medio_dias"].max(), 55)
-    ax2.plot([0, lim], [0, lim], color="#f43f5e", lw=1.3, ls="--", label="Linha Critica (Cobertura = Lead Time)")
+    ax2.plot([0, lim], [0, lim], color="#f43f5e", lw=1.3, ls="--", label="Linha Crítica (Cobertura = Lead Time)")
     ax2.fill_between([0, lim], [0, 0], [0, lim], color="#ef4444", alpha=0.08)
 
     for _, r in df_abc.iterrows():
@@ -217,10 +217,10 @@ def gerar_grafico(df_abc: pd.DataFrame, df_backlog: pd.DataFrame, path: str) -> 
     gasto_tot = df_abc["gasto_anual_brl"].sum()
     n_crit = int((df_abc["cobertura_dias"] < df_abc["lead_time_medio_dias"]).sum())
     n_bkl30 = int((df_backlog["dias_aberto"] > 30).sum())
-    fig.suptitle("CMMS Industrial — Ordens de Servico e Gestao de Pecas Criticas",
+    fig.suptitle("CMMS Industrial — Ordens de Serviço e Gestão de Peças Críticas",
                  color="#f8fafc", fontsize=14.8, fontweight="bold", x=0.06, ha="left", y=0.95)
     fig.text(0.06, 0.903,
-             f"Gasto anual em pecas: R$ {gasto_tot:,.2f}  |  Itens abaixo do lead time: {n_crit}  |  "
+             f"Gasto anual em peças: R$ {gasto_tot:,.2f}  |  Itens abaixo do lead time: {n_crit}  |  "
              f"Backlog aberto: {len(df_backlog)} OS ({n_bkl30} acima de 30 dias)",
              color="#94a3b8", fontsize=9.8)
 
@@ -237,7 +237,7 @@ if __name__ == "__main__":
     n_crit = int((df_abc["cobertura_dias"] < df_abc["lead_time_medio_dias"]).sum())
     n_pp = int((df_abc["estoque_atual"] <= df_abc["ponto_pedido"]).sum())
     n_bkl30 = int((df_backlog["dias_aberto"] > 30).sum())
-    print(f"Gasto anual pecas: R$ {df_abc['gasto_anual_brl'].sum():,.2f}")
+    print(f"Gasto anual peças: R$ {df_abc['gasto_anual_brl'].sum():,.2f}")
     print(f"Itens classe A: {int((df_abc['classe_abc']=='A').sum())} | Abaixo lead time: {n_crit} | Em ponto pedido: {n_pp}")
     print(f"Backlog aberto: {len(df_backlog)} OS | Backlog >30d: {n_bkl30}")
-    print(f"Custo total manutencao (MO + pecas): R$ {df_ativos['custo_total_brl'].sum():,.2f}")
+    print(f"Custo total manutenção (MO + peças): R$ {df_ativos['custo_total_brl'].sum():,.2f}")
