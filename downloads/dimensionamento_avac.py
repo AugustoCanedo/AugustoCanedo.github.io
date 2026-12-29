@@ -73,25 +73,64 @@ def calcular_zonas() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def dimensionar_duto_perda_constante(q_m3h: float, dp_alvo_pa_m: float = 0.60,
+                                     v_max_ms: float = 7.5, alt_max_mm: int = 600):
+    """Dimensiona duto retangular comercial (multiplos de 50 mm) pelo metodo da perda
+    de carga constante (ASHRAE / NBR 16401), combinando Colebrook-White e Huebscher."""
+    q_m3s = q_m3h / 3600.0
+    # 1) Diametro circular equivalente necessario para dP/L = dp_alvo (bissecao)
+    lo, hi = 0.10, 2.50
+    for _ in range(50):
+        mid = 0.5 * (lo + hi)
+        v = q_m3s / (math.pi * mid ** 2 / 4.0)
+        re = v * mid / 1.56e-5
+        f = colebrook_white(re, 0.00015 / mid)
+        dp = f * (1.0 / mid) * (RHO_AR * v ** 2) / 2.0
+        if dp > dp_alvo_pa_m:
+            lo = mid
+        else:
+            hi = mid
+    deq_req_mm = 0.5 * (lo + hi) * 1000.0
+
+    # 2) Selecao de secao retangular comercial (multiplos de 50 mm, razao de aspecto <= 3.5)
+    melhor = None
+    for alt in range(200, alt_max_mm + 1, 50):
+        for larg in range(alt, int(alt * 3.5) + 1, 50):
+            deq = diam_eq_huebscher(larg, alt)
+            area = (larg / 1000.0) * (alt / 1000.0)
+            vel = q_m3s / area
+            deq_m = deq / 1000.0
+            re = vel * deq_m / 1.56e-5
+            f = colebrook_white(re, 0.00015 / deq_m)
+            dp = f * (1.0 / deq_m) * (RHO_AR * vel ** 2) / 2.0
+            if vel <= v_max_ms and dp <= dp_alvo_pa_m * 1.12 and deq >= deq_req_mm * 0.96:
+                score = abs(dp - dp_alvo_pa_m) + 0.00015 * (larg * alt / 1e4)
+                if melhor is None or score < melhor[0]:
+                    melhor = (score, larg, alt, deq, vel, dp)
+    _, larg, alt, deq, vel, dp = melhor
+    return larg, alt, deq, vel, dp
+
+
 def calcular_dutos(df_z: pd.DataFrame) -> pd.DataFrame:
-    trechos = [
-        ("T1 - Tronco Principal", float(df_z["vazao_ar_m3h"].sum()) * 0.45, 900, 450, 18.0),
-        ("T2 - Ramal Open Space N", float(df_z.loc[1, "vazao_ar_m3h"]), 700, 350, 24.0),
-        ("T3 - Ramal Open Space S", float(df_z.loc[2, "vazao_ar_m3h"]), 650, 350, 22.0),
-        ("T4 - Ramal Auditorio", float(df_z.loc[6, "vazao_ar_m3h"]), 550, 300, 19.0),
-        ("T5 - Ramal Reuniao", float(df_z.loc[3, "vazao_ar_m3h"]), 450, 250, 15.0),
-        ("T6 - Ramal TI", float(df_z.loc[5, "vazao_ar_m3h"]), 450, 250, 12.0),
+    # Divisao de vazao justificada pelas zonas atendidas (T1 + T2 + T6 = 100% da vazao total):
+    #   T1 (Ala Norte / Escritorios): Z02 + Z04 + Z05
+    #   T2 (Ala Sul / Publico):       Z01 + Z03 + Z07
+    #   T6 (Dedicado TI):             Z06
+    q_t1 = float(df_z.loc[[1, 3, 4], "vazao_ar_m3h"].sum())
+    q_t2 = float(df_z.loc[[0, 2, 6], "vazao_ar_m3h"].sum())
+    trechos_spec = [
+        ("T1 - Tronco Ala Norte (Z02+Z04+Z05)", q_t1, 18.0, 7.5, 600),
+        ("T2 - Tronco Ala Sul (Z01+Z03+Z07)", q_t2, 20.0, 7.5, 600),
+        ("T3 - Ramal Open Space Norte (Z02)", float(df_z.loc[1, "vazao_ar_m3h"]), 24.0, 6.5, 500),
+        ("T4 - Ramal Open Space Sul (Z03)", float(df_z.loc[2, "vazao_ar_m3h"]), 22.0, 6.5, 500),
+        ("T5 - Ramal Auditorio (Z07)", float(df_z.loc[6, "vazao_ar_m3h"]), 19.0, 5.5, 450),
+        ("T6 - Ramal Sala Tecnica / TI (Z06)", float(df_z.loc[5, "vazao_ar_m3h"]), 12.0, 5.5, 400),
     ]
     rows = []
-    for nome, q_m3h, larg, alt, comp in trechos:
-        q_m3s = q_m3h / 3600.0
-        area = (larg / 1000.0) * (alt / 1000.0)
-        vel = q_m3s / area
-        deq_mm = diam_eq_huebscher(larg, alt)
-        deq_m = deq_mm / 1000.0
-        re = vel * deq_m / 1.56e-5
-        f = colebrook_white(re, 0.00015 / deq_m)
-        dp_m = f * (1.0 / deq_m) * (RHO_AR * vel ** 2) / 2.0
+    for nome, q_m3h, comp, v_lim, h_max in trechos_spec:
+        larg, alt, deq_mm, vel, dp_m = dimensionar_duto_perda_constante(
+            q_m3h, dp_alvo_pa_m=0.60, v_max_ms=v_lim, alt_max_mm=h_max
+        )
         dp_tot = dp_m * comp
         rows.append({
             "trecho": nome, "vazao_m3h": round(q_m3h, 0), "largura_mm": larg, "altura_mm": alt,
@@ -281,7 +320,7 @@ def exportar_excel(df_z: pd.DataFrame, df_d: pd.DataFrame, df_h: pd.DataFrame, p
     ws4.append(["Chiller Condensacao a Ar", "2x Chiller Parafuso Inverter (2x60%)", "=Carga_Termica!N9*1.10", "TR totais com margem de seguranca 10%"])
     ws4.append(["Bombas Agua Gelada (BAG)", "2x Bomba Centrifuga Monobloco (1 op + 1 res)", "=Carga_Termica!Q9", "Vazao nominal em L/s com inversor de frequencia"])
     ws4.append(["Altura Manometrica Bomba", "Ponto de operacao no circuito critico", "=Rede_Agua_Gelada!K9", "AMT em m.c.a. incluindo equipamentos e margem"])
-    ws4.append(["Fancoils / Fancolettes", "7 unidades zonais com valvula 2 vias proporcional", "=Carga_Termica!P9", "Vazao total de insuflamento em m3/h"])
+    ws4.append(["Climatizadores / Fancoils", "7 climatizadores zonais com valvula 2 vias proporcional", "=Carga_Termica!P9", "Vazao total de insuflamento em m3/h"])
 
     for sheet in wb.worksheets:
         for col in sheet.columns:

@@ -57,9 +57,9 @@ def resumir_voltas(df: pd.DataFrame) -> pd.DataFrame:
 
 def analisar_zonas_frenagem(df: pd.DataFrame) -> pd.DataFrame:
     zonas = [
-        ("Z1 - Hairpin 1", 220, 320),
-        ("Z2 - Chicane", 580, 680),
-        ("Z3 - Curva Final", 830, 930),
+        ("Z1 - Hairpin 1", 180, 260),
+        ("Z2 - Chicane", 520, 580),
+        ("Z3 - Curva Final", 810, 880),
     ]
     linhas = []
     for nome, d_ini, d_fim in zonas:
@@ -159,7 +159,7 @@ def exportar_excel_resumo(res_voltas: pd.DataFrame, zonas_freio: pd.DataFrame, p
     ws.cell(sum_row + 2, 1, "Volta Teorica Ideal (s)").font = bold_font
     ws.cell(sum_row + 2, 2, f"=D{sum_row}+E{sum_row}+F{sum_row}").number_format = "0.000"
     ws.cell(sum_row + 3, 1, "Desvio Padrao Voltas (s)").font = bold_font
-    ws.cell(sum_row + 3, 2, f"=STDEV.S(B2:B{end_row})").number_format = "0.000"
+    ws.cell(sum_row + 3, 2, f"=STDEV(B2:B{end_row})").number_format = "0.000"
     ws.cell(sum_row + 4, 1, "Consistencia Ritmo (%)").font = bold_font
     ws.cell(sum_row + 4, 2, f"=1-(B{sum_row+3}/AVERAGE(B2:B{end_row}))").number_format = "0.0%"
 
@@ -218,7 +218,7 @@ def exportar_excel_resumo(res_voltas: pd.DataFrame, zonas_freio: pd.DataFrame, p
         ("Pneus / Pressao Fria", "Hoosier 18x7.5-10 R25B | 12.5 psi (D) / 13.0 psi (T)", "Aderencia plena atingida a partir da volta 3."),
         ("Balanco de Freio", "58% Dianteiro / 42% Traseiro", "Sem travamento dianteiro no Hairpin 1; leve aquecimento apos volta 9."),
         ("Cambagem Estatica", "-2.2 deg (D) / -1.6 deg (T)", "Envelope G-G simetrico acima de 1.5g lateral."),
-        ("Arrefecimento", "Radiador aluminio + ventoinha 88 C", "Pico proximo de 99 C na volta 12; avaliar defletor no sidepod."),
+        ("Arrefecimento", "Radiador aluminio + ventoinha 88 C", f"Pico de {res_voltas['temp_agua_max_c'].max():.1f} C na volta 12 (faixa de alerta); avaliar defletor no sidepod."),
     ]
     for row in notas:
         ws4.append(list(row))

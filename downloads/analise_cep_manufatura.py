@@ -163,7 +163,7 @@ def exportar_excel(df: pd.DataFrame, grp: pd.DataFrame, stats: dict, path: str) 
         ("UCL Carta R (mm)", "=2.114*B6", "D4 = 2.114"),
         ("Cp (Potencial)", "=(B4-B3)/(6*B7)", "Meta industrial >= 1.33"),
         ("Cpk (Efetivo)", "=MIN((B4-B5)/(3*B7),(B5-B3)/(3*B7))", "Meta industrial >= 1.33"),
-        ("Sigma Overall (mm)", "=STDEV.S(Subgrupos_CEP!D2:H26)", "Desvio padrao global (125 amostras)"),
+        ("Sigma Overall (mm)", "=STDEV(Subgrupos_CEP!D2:H26)", "Desvio padrao global (125 amostras)"),
         ("Pp", "=(B4-B3)/(6*B13)", "Performance potencial"),
         ("Ppk", "=MIN((B4-B5)/(3*B13),(B5-B3)/(3*B13))", "Performance efetiva"),
     ]

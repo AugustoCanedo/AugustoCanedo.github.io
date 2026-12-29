@@ -1,7 +1,9 @@
 -- Consultas Analiticas CMMS - Manutencao e Pecas Criticas
 -- Autor: Augusto Rodrigues Canedo
 
--- 1. Classificacao ABC de gasto anual em pecas sobressalentes
+-- Dialeto: MySQL 8.0+ / MariaDB 10.2+
+-- 1. Classificacao ABC calculada de gasto anual em pecas sobressalentes
+--    (classe_xyz e atributo de cadastro da tabela pecas_criticas)
 WITH gasto_peca AS (
     SELECT
         p.codigo_peca,
@@ -63,7 +65,7 @@ SELECT
     os.prioridade,
     os.status_os,
     os.data_abertura,
-    CAST(julianday('2026-12-28') - julianday(os.data_abertura) AS INT) AS dias_aberto
+    DATEDIFF('2026-12-28', os.data_abertura) AS dias_aberto
 FROM ordens_servico os
 JOIN ativos a ON a.id_ativo = os.id_ativo
 WHERE os.status_os <> 'Concluida'

@@ -49,6 +49,8 @@ def executar_analises(conn: sqlite3.Connection):
     """
     df_abc = pd.read_sql_query(q_abc, conn)
 
+    # Nota: o ETL local usa SQLite (julianday); o script MySQL usa DATEDIFF().
+    # classe_xyz e lida como atributo de cadastro de pecas_criticas.
     q_backlog = """
     SELECT os.id_os, os.id_ativo, a.criticidade, os.tipo_os, os.prioridade, os.status_os,
            os.data_abertura,

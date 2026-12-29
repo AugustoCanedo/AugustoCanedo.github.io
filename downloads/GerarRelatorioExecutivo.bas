@@ -3,7 +3,7 @@ Option Explicit
 
 ' =============================================================================
 ' GerarRelatorioExecutivo.bas
-' Módulo VBA de produção para a pasta orcamento_curva_s_engenharia.xlsx
+' Módulo VBA para a pasta orcamento_curva_s_engenharia.xlsx
 ' Autor: Augusto Rodrigues Canedo — projeto demonstrativo de portfólio
 '
 ' Funções:

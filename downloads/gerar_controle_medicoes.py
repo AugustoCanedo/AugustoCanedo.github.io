@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.table import Table, TableStyleInfo
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 XLSX_OUT = os.path.join(BASE_DIR, "controle_medicoes_compras.xlsx")
@@ -132,6 +133,30 @@ def exportar_excel(df_ct: pd.DataFrame, df_rc: pd.DataFrame, path: str) -> None:
         for c in (4, 5, 6, 7, 8):
             ws2.cell(rn, c).number_format = "#,##0.00"
         ws2.cell(rn, 10).number_format = "0.0"
+
+    # Aba 3: Registro_RCs com tabela Excel estruturada TbRequisicoes (destino do fluxo Power Automate)
+    ws3 = wb.create_sheet("Registro_RCs")
+    h3 = ["CodigoRC", "Contrato", "Item", "ValorAprovacao", "Alcada", "StatusAprovacao", "DataRegistro"]
+    ws3.append(h3)
+    for c in range(1, len(h3) + 1):
+        ws3.cell(1, c).fill = hdr_fill
+        ws3.cell(1, c).font = hdr_font
+        ws3.cell(1, c).alignment = Alignment(horizontal="center", wrap_text=True)
+        ws3.cell(1, c).border = border
+    for idx, r in df_rc.iterrows():
+        rn = idx + 2
+        menor = min(float(r["cot1"]), float(r["cot2"]), float(r["cot3"]))
+        alcada = "Coordenador" if menor <= 10000 else ("Gerente" if menor <= 50000 else "Diretoria")
+        ws3.append([
+            r["codigo_rc"], r["contrato"], r["item"], menor, alcada, "Aprovada", "2026-12-15"
+        ])
+        for c in range(1, len(h3) + 1):
+            ws3.cell(rn, c).font = reg_font
+            ws3.cell(rn, c).border = border
+        ws3.cell(rn, 4).number_format = "#,##0.00"
+    tab = Table(displayName="TbRequisicoes", ref=f"A1:G{len(df_rc) + 1}")
+    tab.tableStyleInfo = TableStyleInfo(name="TableStyleMedium2", showRowStripes=True)
+    ws3.add_table(tab)
 
     for sheet in wb.worksheets:
         for col in sheet.columns:

@@ -174,7 +174,7 @@ def exportar_excel(vpls: np.ndarray, base_metrics: tuple, path: str) -> None:
     ws.cell(rk + 1, 2).fill = sub_fill
     ws.cell(rk + 1, 2).font = bold_font
     ws.cell(rk + 2, 1, "Payback Descontado (anos)").font = bold_font
-    ws.cell(rk + 2, 2, round(pb_b, 2)).number_format = "0.00"
+    ws.cell(rk + 2, 2, '=(COUNTIF(G13:G23,"<0")-1)+(-INDEX(G13:G23,COUNTIF(G13:G23,"<0"))/INDEX(F13:F23,COUNTIF(G13:G23,"<0")+1))').number_format = "0.00"
 
     # Aba 2: Cenarios_e_MonteCarlo
     ws2 = wb.create_sheet("Cenarios_e_MonteCarlo")

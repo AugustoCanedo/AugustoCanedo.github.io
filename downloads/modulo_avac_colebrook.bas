@@ -79,6 +79,41 @@ Public Function VazaoAguaGeladaLs(ByVal CargaKw As Double, Optional ByVal DeltaT
     VazaoAguaGeladaLs = CargaKw / (0.9997 * 4.186 * DeltaTC)
 End Function
 
+
+Public Function DiametroCircularPerdaConstante(ByVal VazaoM3h As Double, _
+                                               Optional ByVal PerdaAlvoPaM As Double = 0.60, _
+                                               Optional ByVal RugosidadeMm As Double = 0.15) As Double
+    ' Metodo da perda de carga constante (ASHRAE / NBR 16401): diametro equivalente em mm
+    Const PI_VAL As Double = 3.14159265358979
+    Const RHO_AR As Double = 1.185
+    Const NU_AR As Double = 0.0000156
+    Dim qM3s As Double, lo As Double, hi As Double, mid As Double
+    Dim v As Double, re As Double, f As Double, dp As Double
+    Dim i As Integer
+
+    If VazaoM3h <= 0 Or PerdaAlvoPaM <= 0 Then
+        DiametroCircularPerdaConstante = 0
+        Exit Function
+    End If
+
+    qM3s = VazaoM3h / 3600#
+    lo = 0.1
+    hi = 2.5
+    For i = 1 To 50
+        mid = 0.5 * (lo + hi)
+        v = qM3s / (PI_VAL * (mid ^ 2) / 4#)
+        re = v * mid / NU_AR
+        f = FatorAtritoColebrook(re, (RugosidadeMm / 1000#) / mid)
+        dp = f * (1# / mid) * (RHO_AR * (v ^ 2)) / 2#
+        If dp > PerdaAlvoPaM Then
+            lo = mid
+        Else
+            hi = mid
+        End If
+    Next i
+    DiametroCircularPerdaConstante = 0.5 * (lo + hi) * 1000#
+End Function
+
 Public Sub AtualizarResumoAVAC()
     Dim wsCarga As Worksheet
     Dim wsAgua As Worksheet

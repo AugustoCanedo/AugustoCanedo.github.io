@@ -1,6 +1,6 @@
 -- Banco de Dados CMMS: Ativos, Ordens de Servico e Pecas Criticas
 -- Autor: Augusto Rodrigues Canedo
--- Dialeto: MySQL 8.0+ (compativel com validacao em SQLite)
+-- Dialeto: MySQL 8.0+ / MariaDB 10.2+ (schema compativel com carga em SQLite)
 
 CREATE TABLE fornecedores (
     id_fornecedor INT PRIMARY KEY,
@@ -23,7 +23,7 @@ CREATE TABLE pecas_criticas (
     codigo_peca VARCHAR(20) PRIMARY KEY,
     descricao VARCHAR(140) NOT NULL,
     categoria VARCHAR(50) NOT NULL,
-    classe_xyz CHAR(1) NOT NULL, -- X: demanda estavel, Y: moderada, Z: esporadica
+    classe_xyz CHAR(1) NOT NULL, -- Atributo de cadastro (perfil historico de demanda: X estavel, Y moderada, Z esporadica)
     id_fornecedor INT NOT NULL,
     estoque_atual INT NOT NULL,
     estoque_minimo INT NOT NULL,

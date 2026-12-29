@@ -12,7 +12,7 @@ PNG_OUT = os.path.join(BASE_DIR, "preview_inspecoes_rnc.png")
 
 def criar_dataset() -> pd.DataFrame:
     rng = np.random.default_rng(77)
-    obras = ["Hospital Sul", "Torre Corporativa RJ", "Centro Logistico DUQ", "Campus Lab PUC-Rio"]
+    obras = ["Hospital Sul", "Torre Corporativa RJ", "Centro Logistico DUQ", "Laboratorio Universitario"]
     disciplinas = ["AVAC", "PCI", "Hidrossanitario", "Eletrica"]
     prob_disc = [0.38, 0.31, 0.19, 0.12]
     severidades = ["Critica", "Alta", "Media", "Baixa"]
@@ -105,8 +105,8 @@ def validar_sql_e_plotar(df: pd.DataFrame) -> None:
     ax_arch.axis("off")
     etapas = [
         ("1. Campo (Power Apps)", "Checklist AVAC/PCI + Foto\nValidacao obrigatoria", "#1e3a5f"),
-        ("2. Roteamento (Automate)", "Switch Severidade\nSLA 48h / 5d / 10d", "#0f766e"),
-        ("3. Evidencia & Log (SQL)", "Relatorio PDF automatico\nRegistro SharePoint + SQL", "#334155"),
+        ("2. Roteamento (Automate)", "Switch Severidade\nSLA 48h / 5d / 10d / 15d", "#0f766e"),
+        ("3. Evidencia & Log (M365)", "Relatorio PDF automatico\nLog em lista SharePoint", "#334155"),
         ("4. Escalonamento SLA", "Alerta automatico gerencia\nse RNC vencer prazo", "#c2410c"),
     ]
     for i, (tit, sub, cor) in enumerate(etapas):
