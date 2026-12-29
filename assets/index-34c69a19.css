@@ -49,3 +49,10 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
  .lightbox-bar{flex-wrap:wrap}
 }
 /* estudo-power-platform:fim */
+/* estudo-power-apps:inicio */
+/* No celular, mostra a tela inteira do aplicativo; o toque abre a imagem ampliada. */
+@media(max-width:640px){
+ [data-estudo-power-apps="true"] .estudo-paisagem .estudo-ampliar{overflow-x:visible;touch-action:auto}
+ [data-estudo-power-apps="true"] .estudo-paisagem .estudo-ampliar img{width:100%;max-width:100%}
+}
+/* estudo-power-apps:fim */
