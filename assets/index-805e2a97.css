@@ -56,3 +56,14 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
  [data-estudo-power-apps="true"] .estudo-paisagem .estudo-ampliar img{width:100%;max-width:100%}
 }
 /* estudo-power-apps:fim */
+/* projeto-rnc:inicio */
+/* No celular, mostra a imagem inteira; o toque abre a imagem ampliada. */
+@media(max-width:640px){
+ [data-projeto-rnc="true"] .estudo-paisagem .estudo-ampliar{overflow-x:visible;touch-action:auto}
+ [data-projeto-rnc="true"] .estudo-paisagem .estudo-ampliar img{width:100%;max-width:100%}
+}
+/* Imagens altas dos fluxos: largura limitada no computador, para a página não ficar longa demais. */
+@media(min-width:641px){
+ [data-projeto-rnc="true"] .rnc-alta{max-width:560px;margin-left:auto;margin-right:auto}
+}
+/* projeto-rnc:fim */
