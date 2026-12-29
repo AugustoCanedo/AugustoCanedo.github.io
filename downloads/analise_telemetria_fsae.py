@@ -1,3 +1,7 @@
+"""Analise de telemetria Formula SAE com dados simulados.
+
+Gera o resumo Excel, o dataset Power BI e o grafico de preview a partir de telemetria_fsae_voltas.csv.
+"""
 import os
 import numpy as np
 import pandas as pd
@@ -78,7 +82,7 @@ def exportar_excel_resumo(res_voltas: pd.DataFrame, zonas_freio: pd.DataFrame, p
     wb = Workbook()
     wb.properties.creator = "Augusto Rodrigues Canedo"
     wb.properties.lastModifiedBy = "Augusto Rodrigues Canedo"
-    wb.properties.title = "Analise de Telemetria FSAE - Equipe Pegasus"
+    wb.properties.title = "Analise de Telemetria FSAE - dados simulados"
 
     hdr_fill = PatternFill("solid", fgColor="1E293B")
     sub_fill = PatternFill("solid", fgColor="E2E8F0")
@@ -206,7 +210,7 @@ def exportar_excel_resumo(res_voltas: pd.DataFrame, zonas_freio: pd.DataFrame, p
             cell.alignment = Alignment(horizontal="center" if c > 1 else "left")
 
     ws4 = wb.create_sheet("Notas_Setup")
-    ws4.append(["Item de Setup", "Configuracao Ensaio", "Observacao de Pista"])
+    ws4.append(["Item de Setup", "Configuracao Ensaio", "Observacao"])
     for c in range(1, 4):
         ws4.cell(1, c).fill = hdr_fill
         ws4.cell(1, c).font = hdr_font
@@ -280,7 +284,7 @@ def gerar_grafico(df: pd.DataFrame, res_voltas: pd.DataFrame, path: str) -> None
     ax1.plot(df_slow["distancia_m"], df_slow["velocidade_kmh"], color="#64748b", lw=1.4, ls="--", label=f"Volta {pior_volta} ({t_slow:.2f}s)")
     ax1.fill_between(df_best["distancia_m"], df_best["velocidade_kmh"], df_slow["velocidade_kmh"],
                      where=df_best["velocidade_kmh"].to_numpy() >= df_slow["velocidade_kmh"].to_numpy(), color="#22d3ee", alpha=0.10)
-    ax1.set_xlabel("Distancia na Pista (m)", color="#cbd5e1", fontsize=9.5)
+    ax1.set_xlabel("Distancia (m)", color="#cbd5e1", fontsize=9.5)
     ax1.set_ylabel("Velocidade (km/h)", color="#cbd5e1", fontsize=9.5)
     ax1.legend(facecolor="#0e131a", edgecolor="#334155", labelcolor="#e2e8f0", fontsize=8.5, loc="lower left")
 
@@ -333,7 +337,7 @@ def gerar_grafico(df: pd.DataFrame, res_voltas: pd.DataFrame, path: str) -> None
     ax4.set_xticks(res_voltas["volta"])
     ax4.legend(facecolor="#0e131a", edgecolor="#334155", labelcolor="#e2e8f0", fontsize=8.5, loc="upper right")
 
-    fig.suptitle("Telemetria e Dinamica Veicular — Formula SAE (Equipe Pegasus PUC-Rio)",
+    fig.suptitle("Telemetria e Dinamica Veicular — Formula SAE (dados simulados)",
                  color="#f8fafc", fontsize=15, fontweight="bold", x=0.06, ha="left", y=0.96)
     fig.text(0.06, 0.922,
              f"Sessao Endurance/Autocross (12 voltas | 1.050 m)  |  Melhor volta: {res_voltas['tempo_s'].min():.3f} s  |  "
