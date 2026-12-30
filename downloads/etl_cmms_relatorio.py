@@ -58,15 +58,15 @@ def executar_analises(conn: sqlite3.Connection):
            CAST(julianday('2026-12-28') - julianday(os.data_abertura) AS INT) AS dias_aberto
     FROM ordens_servico os
     JOIN ativos a ON a.id_ativo = os.id_ativo
-    WHERE os.status_os <> 'Concluida'
+    WHERE os.status_os <> 'Concluída'
     ORDER BY dias_aberto DESC;
     """
     df_backlog = pd.read_sql_query(q_backlog, conn)
 
     q_ativos = """
     SELECT a.id_ativo, a.nome_ativo, a.area_planta, a.criticidade, a.horas_operacao_ano,
-           COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN 1 END) AS falhas_corr,
-           ROUND(SUM(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN os.horas_parada ELSE 0 END), 1) AS horas_parada,
+           COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN 1 END) AS falhas_corr,
+           ROUND(SUM(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN os.horas_parada ELSE 0 END), 1) AS horas_parada,
            ROUND(SUM(os.custo_mao_obra_brl) + COALESCE(SUM(cp.custo_pecas), 0), 2) AS custo_total_brl
     FROM ativos a
     LEFT JOIN ordens_servico os ON os.id_ativo = a.id_ativo

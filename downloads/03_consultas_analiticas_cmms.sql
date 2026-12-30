@@ -68,7 +68,7 @@ SELECT
     DATEDIFF('2026-12-28', os.data_abertura) AS dias_aberto
 FROM ordens_servico os
 JOIN ativos a ON a.id_ativo = os.id_ativo
-WHERE os.status_os <> 'Concluida'
+WHERE os.status_os <> 'Concluída'
 ORDER BY dias_aberto DESC;
 
 -- 4. Custo total de manutenção, MTBF e MTTR por ativo (corretivas concluídas)
@@ -76,15 +76,15 @@ SELECT
     a.id_ativo,
     a.nome_ativo,
     a.criticidade,
-    COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN 1 END) AS falhas_corretivas,
-    ROUND(SUM(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN os.horas_parada ELSE 0 END), 1) AS horas_parada_corr,
+    COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN 1 END) AS falhas_corretivas,
+    ROUND(SUM(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN os.horas_parada ELSE 0 END), 1) AS horas_parada_corr,
     ROUND(
-        CASE WHEN COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN 1 END) > 0
-             THEN a.horas_operacao_ano * 1.0 / COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN 1 END)
+        CASE WHEN COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN 1 END) > 0
+             THEN a.horas_operacao_ano * 1.0 / COUNT(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN 1 END)
              ELSE a.horas_operacao_ano END, 1
     ) AS mtbf_horas,
     ROUND(
-        AVG(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluida' THEN os.horas_parada END), 2
+        AVG(CASE WHEN os.tipo_os = 'Corretiva' AND os.status_os = 'Concluída' THEN os.horas_parada END), 2
     ) AS mttr_horas,
     ROUND(SUM(os.custo_mao_obra_brl) + COALESCE(SUM(cp.custo_pecas), 0), 2) AS custo_total_brl
 FROM ativos a
