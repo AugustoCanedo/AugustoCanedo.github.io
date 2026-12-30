@@ -76,7 +76,7 @@ def calcular_zonas() -> pd.DataFrame:
 def dimensionar_duto_perda_constante(q_m3h: float, dp_alvo_pa_m: float = 0.60,
                                      v_max_ms: float = 7.5, alt_max_mm: int = 600):
     """Dimensiona duto retangular comercial (múltiplos de 50 mm) pelo método da perda
-    de carga constante (ASHRAE Handbook - Fundamentals 2025 / ABNT NBR 16401-1:2024), combinando Colebrook-White e Huebscher."""
+    de carga constante (ASHRAE Handbook—Fundamentals 2025 / ABNT NBR 16401-1:2024), combinando Colebrook-White e Huebscher."""
     q_m3s = q_m3h / 3600.0
     # 1) Diâmetro circular equivalente necessário para dP/L = dp_alvo (bisseção)
     lo, hi = 0.10, 2.50
@@ -396,7 +396,7 @@ def gerar_grafico(df_z: pd.DataFrame, df_h: pd.DataFrame, path: str) -> None:
     tot_kw = df_z["q_total_kw"].sum()
     tot_tr = df_z["q_tr"].sum()
     tot_ar = df_z["vazao_ar_m3h"].sum()
-    fig.suptitle("Dimensionamento Térmico e Hidráulico AVAC — Edifício Comercial (ASHRAE Fundamentals 2025 / ABNT NBR 16401-1:2024 e 16401-3:2008)",
+    fig.suptitle("Dimensionamento de Dutos e Circuitos de Água Gelada (AVAC) — ASHRAE Handbook—Fundamentals 2025 / ABNT NBR 16401-1:2024 e 16401-3:2008",
                  fontsize=12.5, fontweight="bold", color="#0f172a", x=0.04, ha="left", y=0.955)
     fig.text(0.04, 0.908,
              f"Área climatizada: {numero_br(int(df_z['area_m2'].sum()), 0, milhares=True)} m²  |  Carga total: {numero_br(tot_kw)} kW ({numero_br(tot_tr)} TR)  |  "

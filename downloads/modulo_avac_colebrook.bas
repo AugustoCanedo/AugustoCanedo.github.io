@@ -4,7 +4,7 @@ Option Explicit
 ' =============================================================================
 ' Módulo VBA - Cálculos Térmicos e Hidráulicos para Projetos AVAC
 ' Autor: Augusto Rodrigues Canedo
-' Referências: ASHRAE Handbook - Fundamentals (2025) / ABNT NBR 16401-1:2024 e 16401-3:2008
+' Referências: ASHRAE Handbook—Fundamentals 2025 / ABNT NBR 16401-1:2024 e 16401-3:2008
 ' =============================================================================
 
 Public Function FatorAtritoColebrook(ByVal Reynolds As Double, ByVal RugosidadeRel As Double) As Double
@@ -83,7 +83,7 @@ End Function
 Public Function DiametroCircularPerdaConstante(ByVal VazaoM3h As Double, _
                                                Optional ByVal PerdaAlvoPaM As Double = 0.60, _
                                                Optional ByVal RugosidadeMm As Double = 0.15) As Double
-    ' Método da perda de carga constante (ASHRAE Fundamentals 2025 / ABNT NBR 16401-1:2024): diâmetro equivalente em mm
+    ' Método da perda de carga constante (ASHRAE Handbook—Fundamentals 2025 / ABNT NBR 16401-1:2024): diâmetro equivalente em mm
     Const PI_VAL As Double = 3.14159265358979
     Const RHO_AR As Double = 1.185
     Const NU_AR As Double = 0.0000156
