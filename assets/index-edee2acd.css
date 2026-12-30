@@ -94,3 +94,8 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
 .resumo-automacao dt{color:var(--navy);font-weight:700;font-size:14px}
 .resumo-automacao dd{margin:0;color:var(--ink);font-size:14px;line-height:1.5}
 @media (max-width:560px){.resumo-automacao-linha{grid-template-columns:1fr;gap:1px}}
+/* Final review layout fixes (2026-12-30) */
+#sobre .grid-2{align-items:start}
+.project-metrics .metric b{white-space:nowrap;font-size:clamp(16px,1.45vw,20px)}
+.downloads{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.downloads .btn{justify-content:center;text-align:center;width:100%}
