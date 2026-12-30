@@ -83,3 +83,9 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
 [data-projeto-simon="true"] .simon-lightbox-stage .simon-ampliada-desktop,
 [data-projeto-simon="true"] .simon-lightbox-stage .simon-ampliada-mobile{height:auto;margin:0 auto;flex:none}
 /* projeto-simon:fim */
+.demo-automacao-v3{margin-top:14px}
+.demo-automacao-v3-intro{margin:0 0 12px;color:var(--slate);font-size:14px;line-height:1.55}
+.demo-automacao-v3-video{display:block;width:100%;height:auto;background:#0b1220;border:1px solid var(--line);border-radius:8px;margin:0 0 16px}
+.demo-automacao-v3-figuras{margin-bottom:14px}
+.demo-automacao-v3-arquivos{margin-top:4px}
+.demo-automacao-v3-nota{margin:10px 0 0;color:var(--slate);font-size:13px;line-height:1.5}
