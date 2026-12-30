@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-53A
+56E
   9
 $SURFTAB1
  70
@@ -14777,7 +14777,7 @@ AcDbText
  40
 2.399999999999999
   1
-REV: 01
+REV: 02
   7
 TECH
  72
@@ -14961,13 +14961,39 @@ AcDbText
  10
 43.0
  20
-56.0
+58.5
  30
 0.0
  40
 2.45
   1
-2. Caso crítico AMT (2 hidr. H-01/H-02 Tipo 2, 300 L/min/saída, mang. DN40 30 m, esg. 16 mm): 33,5 (esg.) + 15,3 (mang.) + 4,1 (tub./conex.) + 1,5 (desn.) = 54,4 mca.
+2. Caso crítico AMT: 2 hidrantes H-01/H-02 Tipo 2 (300 L/min/saída, mang. DN40 30 m, esg. 16 mm) + sprinklers, com vazão combinada de 1.552,7 L/min nos trechos comuns:
+100
+AcDbText
+  0
+TEXT
+  5
+56D
+330
+43F
+100
+AcDbEntity
+ 67
+     1
+  8
+PCI-TEXTOS
+100
+AcDbText
+ 10
+43.0
+ 20
+52.5
+ 30
+0.0
+ 40
+2.45
+  1
+33,5 (esg.) + 15,3 (mang.) + 4,1 (tub./conex.) + 1,5 (desn.) = 54,4 mca; pior caso, com toda a vazão combinada em um só sentido do anel: 59,3 mca, inferior aos 60 mca adotados.
 100
 AcDbText
   0
@@ -15046,6 +15072,68 @@ AcDbText
 2.45
   1
 5. Motobombas (95 m3/h @ 60 mca, rend. 72%): P_hid = 15,5 kW | P_eixo = 21,6 kW (29,3 cv) -> BP-01 Elétrica 40 cv | BR-01 Diesel 45 cv | BJ-01 Jockey 4 m3/h @ 68 mca (3 cv).
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+56B
+330
+1F
+100
+AcDbEntity
+  8
+PCI-BOMBAS
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+25150.0
+ 20
+3800.0
+ 10
+25375.0
+ 20
+3800.0
+ 10
+25375.0
+ 20
+5150.0
+ 10
+28250.0
+ 20
+5150.0
+  0
+TEXT
+  5
+56C
+330
+1F
+100
+AcDbEntity
+  8
+PCI-BOMBAS
+100
+AcDbText
+ 10
+28300.0
+ 20
+5057.1
+ 30
+0.0
+ 40
+190.0
+  1
+SUCÇÃO DN150
+ 11
+28300.0
+ 21
+5057.1
+ 31
+0.0
 100
 AcDbText
   0
