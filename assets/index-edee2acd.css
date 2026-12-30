@@ -104,9 +104,12 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
 .downloads{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .downloads .btn{justify-content:center;text-align:center;width:100%}
 
-/* Package 4 layout & responsive fixes (2026-12-30) */
-.sql-layout{grid-template-columns:210px minmax(0,1fr)}
+/* Package 4 & 5 layout & responsive fixes (2026-12-30) */
+@media (width>900px){.sql-layout{grid-template-columns:210px minmax(0,1fr)}}
+@media (width<=900px){.sql-layout{grid-template-columns:1fr}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .data-table{font-size:11.5px;table-layout:auto}
-.data-table th,.data-table td{white-space:normal;padding:5px 6px;overflow-wrap:anywhere}
+.data-table th,.data-table td{white-space:normal;padding:5px 6px;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.data-table td.num{white-space:nowrap}
+#sobre .grid-2{align-items:start}
 .thumb-lang-note{display:block;font-size:11px;color:var(--muted);margin:-6px 0 8px;font-style:italic}
-@media (width<=900px){.metrics,.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (width<=900px){.metrics,.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-inner{flex-direction:column;align-items:center;text-align:center}.site-footer .downloads{width:100%;max-width:360px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.site-footer .downloads .btn{width:auto;flex:1 1 150px}.contact-item .downloads{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.contact-item .downloads .btn{width:auto;flex:1 1 150px}}
