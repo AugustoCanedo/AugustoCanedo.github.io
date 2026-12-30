@@ -95,7 +95,13 @@ div.estudo-projeto:not(.demo){display:grid;gap:16px}
 .resumo-automacao dd{margin:0;color:var(--ink);font-size:14px;line-height:1.5}
 @media (max-width:560px){.resumo-automacao-linha{grid-template-columns:1fr;gap:1px}}
 /* Final review layout fixes (2026-12-30) */
-#sobre .grid-2{align-items:start}
+#sobre .grid-2{align-items:stretch}
+#sobre .grid-2>.panel:first-child{display:flex;flex-direction:column;justify-content:center}
+.projects>.project-card:last-child:nth-child(odd){grid-column:1/-1}
+.projects>.project-card:last-child:nth-child(odd).has-thumbnail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:24px}
+.projects>.project-card:last-child:nth-child(odd).has-thumbnail>.card-thumbnail{grid-column:1;grid-row:1/5;align-self:center;margin:0}
+.projects>.project-card:last-child:nth-child(odd).has-thumbnail>:not(.card-thumbnail){grid-column:2}
+@media (max-width:720px){.projects>.project-card:last-child:nth-child(odd).has-thumbnail{display:flex;flex-direction:column}.projects>.project-card:last-child:nth-child(odd).has-thumbnail>.card-thumbnail{grid-column:auto;grid-row:auto}}
 .project-metrics .metric b{white-space:nowrap;font-size:clamp(16px,1.45vw,20px)}
 .downloads{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .downloads .btn{justify-content:center;text-align:center;width:100%}

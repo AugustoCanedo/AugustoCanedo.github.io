@@ -2,9 +2,9 @@ Attribute VB_Name = "ModAVAC_Hidraulica"
 Option Explicit
 
 ' =============================================================================
-' Módulo VBA - Cálculos Térmicos e Hidráulicos para Projetos AVAC
+' MÃ³dulo VBA - CÃ¡lculos TÃ©rmicos e HidrÃ¡ulicos para Projetos AVAC
 ' Autor: Augusto Rodrigues Canedo
-' Referências: ASHRAE Fundamentals / NBR 16401
+' ReferÃªncias: ASHRAE Handbook - Fundamentals (2025) / ABNT NBR 16401-1:2024 e 16401-3:2008
 ' =============================================================================
 
 Public Function FatorAtritoColebrook(ByVal Reynolds As Double, ByVal RugosidadeRel As Double) As Double
@@ -62,7 +62,7 @@ Public Function PerdaCargaDarcy(ByVal VazaoLs As Double, ByVal DiamIntMm As Doub
 End Function
 
 Public Function DiametroEquivalenteDuto(ByVal LarguraMm As Double, ByVal AlturaMm As Double) As Double
-    ' Fórmula de Huebscher para dutos retangulares
+    ' FÃ³rmula de Huebscher para dutos retangulares
     If LarguraMm <= 0 Or AlturaMm <= 0 Then
         DiametroEquivalenteDuto = 0
         Exit Function
@@ -71,7 +71,7 @@ Public Function DiametroEquivalenteDuto(ByVal LarguraMm As Double, ByVal AlturaM
 End Function
 
 Public Function VazaoAguaGeladaLs(ByVal CargaKw As Double, Optional ByVal DeltaTC As Double = 5#) As Double
-    ' Vazão em L/s considerando água a ~10 C (rho = 999.7 kg/m3, cp = 4.186 kJ/kg.K)
+    ' VazÃ£o em L/s considerando Ã¡gua a ~10 C (rho = 999.7 kg/m3, cp = 4.186 kJ/kg.K)
     If CargaKw <= 0 Or DeltaTC <= 0 Then
         VazaoAguaGeladaLs = 0
         Exit Function
@@ -83,7 +83,7 @@ End Function
 Public Function DiametroCircularPerdaConstante(ByVal VazaoM3h As Double, _
                                                Optional ByVal PerdaAlvoPaM As Double = 0.60, _
                                                Optional ByVal RugosidadeMm As Double = 0.15) As Double
-    ' Método da perda de carga constante (ASHRAE / NBR 16401): diâmetro equivalente em mm
+    ' MÃ©todo da perda de carga constante (ASHRAE Fundamentals 2025 / ABNT NBR 16401-1:2024): diÃ¢metro equivalente em mm
     Const PI_VAL As Double = 3.14159265358979
     Const RHO_AR As Double = 1.185
     Const NU_AR As Double = 0.0000156
@@ -136,8 +136,8 @@ Public Sub AtualizarResumoAVAC()
 
     Application.ScreenUpdating = True
     MsgBox "Resumo AVAC atualizado:" & vbCrLf & _
-           "- Carga Térmica Total: " & Format(cargaTR, "0.0") & " TR" & vbCrLf & _
-           "- Vazão de Água Gelada: " & Format(vazaoLs, "0.00") & " L/s" & vbCrLf & _
+           "- Carga TÃ©rmica Total: " & Format(cargaTR, "0.0") & " TR" & vbCrLf & _
+           "- VazÃ£o de Ãgua Gelada: " & Format(vazaoLs, "0.00") & " L/s" & vbCrLf & _
            "- AMT de Projeto: " & Format(amtMca, "0.0") & " m.c.a.", _
            vbInformation, "Dimensionamento AVAC"
 End Sub
